@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+backend/database/pest_risk.db
+.env

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pest-risk-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: ./start.sh
+    plan: free
+  - type: static
+    name: pest-risk-frontend
+    rootDir: frontend
+    buildCommand: ""
+    staticPublishPath: .
+    plan: free
+cronJobs:
+  - name: pest-risk-daily
+    schedule: "0 9 * * *"
+    task: curl https://pest-risk-backend.onrender.com/api/run-daily
