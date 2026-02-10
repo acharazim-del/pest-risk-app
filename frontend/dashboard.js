@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://pest-risk-app-1.onrender.com";
 
 async function fetchPests() {
   const res = await fetch(`${API_BASE}/api/pests`);
