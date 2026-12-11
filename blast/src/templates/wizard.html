@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Risk Assessor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Navigation Header -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+            <h2 style="margin: 0; color: #667eea;">B.L.A.S.T. Tree Risk Assessor</h2>
+            <button type="button" class="btn-secondary" onclick="window.location.href='/pest-dashboard'"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                🐛 Pest Dashboard
+            </button>
+        </div>
+
+        <form id="riskForm">
+            <!-- Step 1: Tree Details -->
+            <div class="card" id="step1">
+                <h1>Tree Details</h1>
+                <div class="form-group">
+                    <label>Species Name</label>
+                    <input type="text" id="species" placeholder="e.g., White Oak" required>
+                </div>
+                <div class="form-group">
+                    <label>DBH (inches)</label>
+                    <input type="number" id="dbh" placeholder="20" required>
+                </div>
+                <div class="form-group">
+                    <label>Height (feet)</label>
+                    <input type="number" id="height" placeholder="60" required>
+                </div>
+                <div class="form-group">
+                    <label>Canopy Spread (feet)</label>
+                    <input type="number" id="spread" placeholder="40" required>
+                </div>
+                <div class="btn-group">
+                    <div></div>
+                    <button type="button" class="btn-primary" onclick="nextStep(1)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Location & Condition -->
+            <div class="card hidden" id="step2">
+                <h1>Condition & Location</h1>
+                <div class="form-group">
+                    <label>Condition Score (1=Poor, 5=Excellent)</label>
+                    <select id="condition">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Fair</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="1">1 - Dead/Dying</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location (Latitude, Longitude)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="lat" placeholder="Latitude" value="41.38">
+                        <input type="text" id="lon" placeholder="Longitude" value="-72.90">
+                    </div>
+                    <button type="button" onclick="geoFindMe()"
+                        style="margin-top:10px; padding: 10px; background: none; border: 1px solid #ccc; border-radius: 8px; cursor:pointer;">📍
+                        Use My Location</button>
+                </div>
+                <div class="form-group">
+                    <label>Date (Optional - For Historical Simulation)</label>
+                    <input type="date" id="date" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any visible defects?"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="prevStep(2)">Back</button>
+                    <button type="button" class="btn-primary" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Context Factors -->
+            <div class="card hidden" id="step3">
+                <h1>Context Factors</h1>
+                <div class="form-group">
+                    <label>Proximity to Roadway (0-3)</label>
+                    <select id="roadway">
+                        <option value="0">0 - None</option>
+                        <option value="1">1 - Low</option>
+                        <option value="2">2 - Moderate</option>
+                        <option value="3">3 - High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Proximity to Structure (0-3)</label>
+                    <select id="structure">
+                        <option value="0">0 - None</option>
+                        <option value="1">1 - Low</option>
+                        <option value="2">2 - Moderate</option>
+                        <option value="3">3 - High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Root Disturbance (0-3)</label>
+                    <select id="roots">
+                        <option value="0">0 - None</option>
+                        <option value="1">1 - Low</option>
+                        <option value="2">2 - Moderate</option>
+                        <option value="3">3 - High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sun Exposure (or LiDAR Shade Study)</label>
+                    <select id="sun_exposure">
+                        <option value="unknown">Unknown / Auto from LiDAR</option>
+                        <option value="full_sun">Full Sun (6.5+ hrs/day)</option>
+                        <option value="part_shade">Part Shade (3.5–6.5 hrs/day)</option>
+                        <option value="deep_shade">Deep Shade (&lt;3.5 hrs/day)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Canopy Competition Position</label>
+                    <select id="canopy_position">
+                        <option value="unknown">Unknown</option>
+                        <option value="open_grown">Open-Grown (isolated, high wind exposure)</option>
+                        <option value="dominant">Dominant (above neighbors)</option>
+                        <option value="codominant">Codominant (shared canopy)</option>
+                        <option value="suppressed">Suppressed (overtopped by taller trees)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Micro-Topography / Drainage Position</label>
+                    <select id="topo_position">
+                        <option value="unknown">Unknown</option>
+                        <option value="ridge">Ridge / Upper Slope (sheds water)</option>
+                        <option value="slope">Mid-Slope</option>
+                        <option value="flat">Flat</option>
+                        <option value="depression">Depression / Toe-Slope (collects runoff)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>LiDAR Direct Sun Hours (Optional — Growing-Season Avg)</label>
+                    <input type="number" step="0.1" id="lidar_sun_hours_season" placeholder="e.g., 5.4">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="prevStep(3)">Back</button>
+                    <button type="button" class="btn-primary" onclick="submitAssessment()">Analyze Risk</button>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div class="card hidden" id="loading">
+                <h1>Analyzing...</h1>
+                <div class="spinner"></div>
+                <p style="text-align:center; color:#666;">Fetching Weather & Soil Data...</p>
+            </div>
+
+            <!-- Result -->
+            <div class="card hidden" id="result">
+                <h1>Risk Assessment</h1>
+                <div id="risk-score-display"></div>
+
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <label>Root &amp; Moisture (40%)</label>
+                        <strong id="d-score" style="font-size:20px;">-</strong>
+                    </div>
+                    <div class="stat-item">
+                        <label>Root Reserve</label>
+                        <strong id="reserve-pct" style="font-size:20px;">-</strong>
+                    </div>
+                    <div class="stat-item">
+                        <label>Structure (20%)</label>
+                        <strong id="s-score" style="font-size:20px;">-</strong>
+                    </div>
+                    <div class="stat-item">
+                        <label>Pest (20%)</label>
+                        <strong id="p-score" style="font-size:20px;">-</strong>
+                    </div>
+                    <div class="stat-item">
+                        <label>Soil (20%)</label>
+                        <strong id="soil-name" style="font-size:13px;">-</strong>
+                    </div>
+                </div>
+
+                <p style="text-align:center; font-size:12px; color:#888; margin-top:-10px; margin-bottom:20px;">
+                    Total Score = (Root/Moisture × 0.4) + (Structure × 0.2) + (Pest × 0.2) + (Soil × 0.2) + Decline Synergy
+                </p>
+
+                <div id="multiyear-section" class="hidden">
+                    <h2 style="margin-top:16px;">5-Year Compounding Root Stress History</h2>
+                    <ul class="factors-list" id="multiyear-list"></ul>
+                </div>
+
+                <div id="site-context-section" class="hidden">
+                    <h2 style="margin-top:16px;">Site Light, Competition &amp; Topography</h2>
+                    <ul class="factors-list" id="site-context-list"></ul>
+                </div>
+
+                <h2>Identified Risk Factors</h2>
+                <ul class="factors-list" id="factors-list">
+                    <!-- Javascript will populate -->
+                </ul>
+
+                <div id="advanced-risk-section" class="hidden">
+                    <h2 style="margin-top:20px; color:#d9534f;">Advanced Pest Models (Real-Time)</h2>
+                    <ul class="factors-list" id="advanced-factors-list">
+                        <!-- Javascript will populate -->
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-secondary" onclick="location.reload()">Start Over</button>
+                    <button type="button" class="btn-secondary" onclick="window.location.href='/pest-dashboard'">🐛 Pest
+                        Dashboard</button>
+                    <button type="button" class="btn-primary" onclick="window.print()">Print Report</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function nextStep(current) {
+            document.getElementById(`step${current}`).classList.add('hidden');
+            document.getElementById(`step${current + 1}`).classList.remove('hidden');
+        }
+
+        function prevStep(current) {
+            document.getElementById(`step${current}`).classList.add('hidden');
+            document.getElementById(`step${current - 1}`).classList.remove('hidden');
+        }
+
+        function geoFindMe() {
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition((position) => {
+                document.getElementById('lat').value = position.coords.latitude.toFixed(4);
+                document.getElementById('lon').value = position.coords.longitude.toFixed(4);
+            }, () => {
+                alert("Unable to retrieve your location");
+            });
+        }
+
+        async function submitAssessment() {
+            // Show Loading
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+
+            // Gather Data
+            const payload = {
+                species: document.getElementById('species').value,
+                dbh: document.getElementById('dbh').value,
+                height: document.getElementById('height').value,
+                spread: document.getElementById('spread').value,
+                condition: document.getElementById('condition').value,
+                lat: document.getElementById('lat').value,
+                lon: document.getElementById('lon').value,
+                date: document.getElementById('date').value,
+                notes: document.getElementById('notes').value,
+                roadway: document.getElementById('roadway').value,
+                structure: document.getElementById('structure').value,
+                roots: document.getElementById('roots').value,
+                sun_exposure: document.getElementById('sun_exposure').value,
+                canopy_position: document.getElementById('canopy_position').value,
+                topo_position: document.getElementById('topo_position').value,
+                lidar_sun_hours_season: document.getElementById('lidar_sun_hours_season').value
+            };
+
+            try {
+                const response = await fetch('/api/assess', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (data.error) throw new Error(data.error);
+
+                renderResult(data);
+
+            } catch (error) {
+                alert("Error: " + error.message);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('step3').classList.remove('hidden');
+            }
+        }
+
+        function renderResult(data) {
+            const assessment = data.assessment;
+            const soil = data.soil;
+
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+
+            // Risk Level Color
+            const levelDiv = document.getElementById('risk-score-display');
+            levelDiv.innerHTML = `<div class="risk-level ${assessment.risk_level}">${assessment.risk_level} Risk (${assessment.aggregated_risk_score}/10)</div>`;
+
+            document.getElementById('d-score').innerText = assessment.drought_susceptibility;
+            document.getElementById('reserve-pct').innerText =
+                (assessment.root_reserve_pct !== undefined ? assessment.root_reserve_pct + '%' : '-');
+            document.getElementById('s-score').innerText = assessment.structural_risk;
+            document.getElementById('p-score').innerText = assessment.pest_risk_score;
+
+            if (soil) {
+                document.getElementById('soil-name').innerText =
+                    soil.map_unit_name + (soil.aws_0_100 ? ` (AWS ${soil.aws_0_100} cm)` : '');
+            }
+
+            // 5-Year Compounding Drought & Saturation Events
+            const mySection = document.getElementById('multiyear-section');
+            const myList = document.getElementById('multiyear-list');
+            myList.innerHTML = "";
+            if (assessment.recent_droughts && assessment.recent_droughts.length > 0) {
+                mySection.classList.remove('hidden');
+                assessment.recent_droughts.forEach(ev => {
+                    const li = document.createElement('li');
+                    li.innerText = ev;
+                    myList.appendChild(li);
+                });
+            } else {
+                mySection.classList.add('hidden');
+            }
+
+            // Site Light / Competition / Topography Notes
+            const scSection = document.getElementById('site-context-section');
+            const scList = document.getElementById('site-context-list');
+            scList.innerHTML = "";
+            if (assessment.site_context_notes && assessment.site_context_notes.length > 0) {
+                scSection.classList.remove('hidden');
+                assessment.site_context_notes.forEach(note => {
+                    const li = document.createElement('li');
+                    li.innerText = note;
+                    scList.appendChild(li);
+                });
+            } else {
+                scSection.classList.add('hidden');
+            }
+
+            const list = document.getElementById('factors-list');
+            list.innerHTML = "";
+            assessment.risk_factors.forEach(factor => {
+                const li = document.createElement('li');
+                li.innerText = factor;
+                list.appendChild(li);
+            });
+
+            if (assessment.recommendations) {
+                const li = document.createElement('li');
+                li.style.background = "#fff8e1";
+                li.innerText = "Recommendation: " + assessment.recommendations;
+                list.appendChild(li);
+            }
+
+            // Advanced Models
+            const advList = document.getElementById('advanced-factors-list');
+            const advSection = document.getElementById('advanced-risk-section');
+
+            if (assessment.advanced_pest_risks) {
+                advList.innerHTML = "";
+                advSection.classList.remove('hidden');
+
+                if (assessment.advanced_pest_risks.length > 0) {
+                    assessment.advanced_pest_risks.forEach(risk => {
+                        const li = document.createElement('li');
+                        li.innerText = risk;
+                        li.style.borderLeft = "4px solid #d9534f"; // Red accent
+                        advList.appendChild(li);
+                    });
+                } else {
+                    const li = document.createElement('li');
+                    li.innerText = "No immediate pest risks detected based on current weather (GDD).";
+                    li.style.color = "#28a745";
+                    li.style.borderLeft = "4px solid #28a745";
+                    advList.appendChild(li);
+                }
+            } else {
+                advSection.classList.add('hidden');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

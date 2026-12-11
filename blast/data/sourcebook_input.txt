@@ -1,0 +1,2 @@
+(Paste your NotebookLM content here)
+(Example format we need: Species Name | Drought Tolerance | Pests)

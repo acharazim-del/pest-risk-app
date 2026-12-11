@@ -1,0 +1,47 @@
+{
+    "stations": {
+        "hamden_ct": {
+            "name": "Hamden, CT",
+            "source": "Connecticut Agricultural Experiment Station",
+            "zip_codes": [
+                "06517",
+                "06514",
+                "06518"
+            ],
+            "lat": 41.38,
+            "lon": -72.90,
+            "historical_gdd": {
+                "_readme": "Manually add GDD values from CAES PDFs. Format: YYYY-MM-DD as key, GDD values as object",
+                "_example": {
+                    "2015-07-01": {
+                        "base_32": 1200.0,
+                        "base_50": 850.0,
+                        "base_55": 620.0
+                    }
+                }
+            }
+        },
+        "windsor_ct": {
+            "name": "Windsor, CT",
+            "source": "Connecticut Agricultural Experiment Station",
+            "zip_codes": [
+                "06095",
+                "06106"
+            ],
+            "lat": 41.85,
+            "lon": -72.64,
+            "historical_gdd": {}
+        },
+        "griswold_ct": {
+            "name": "Griswold, CT",
+            "source": "Connecticut Agricultural Experiment Station",
+            "zip_codes": [
+                "06351",
+                "06376"
+            ],
+            "lat": 41.60,
+            "lon": -71.97,
+            "historical_gdd": {}
+        }
+    }
+}

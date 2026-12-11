@@ -1,0 +1,71 @@
+[
+  {
+    "species": "Fraxinus",
+    "common_name": "Ash",
+    "region": "Northeast",
+    "pests": [
+      "Rust (Puccinia sparganioides)",
+      "Leaf Spot (Septoria)",
+      "Anthracnose (Discula)",
+      "Ash Yellows (Phytoplasma)",
+      "Ash Flower Gall (Eriophyes fraxiniflora)",
+      "Ash Sawfly (Tethida cordigera)",
+      "Fall Webworm (Hyphantria cunea)",
+      "Lilac Borer (Podosesia syringae)",
+      "Emerald Ash Borer"
+    ],
+    "risk_level": "Critical"
+  },
+  {
+    "species": "Fagus",
+    "common_name": "Beech",
+    "region": "Northeast",
+    "pests": [
+      "Beech Bark Disease (Nectria coccinea)",
+      "Anthracnose (Gloeosporium fagi)",
+      "Beech Blight Aphid",
+      "Beech Woolly Aphid",
+      "Bleeding Canker"
+    ],
+    "risk_level": "High"
+  },
+  {
+    "species": "Acer",
+    "common_name": "Maple",
+    "region": "Northeast",
+    "pests": [
+      "Verticillium Wilt",
+      "Anthracnose",
+      "Tar Spot (Rhytisma)",
+      "Cottony Maple Scale",
+      "Asian Longhorned Beetle",
+      "Shoestring Root Rot (Armillaria)"
+    ],
+    "risk_level": "High"
+  },
+  {
+    "species": "Quercus",
+    "common_name": "Oak",
+    "region": "Northeast",
+    "pests": [
+      "Gypsy Moth (Lymantria dispar)",
+      "Oak Wilt",
+      "Anthracnose",
+      "Two-lined Chestnut Borer",
+      "Hypoxylon Canker",
+      "Shoestring Root Rot (Armillaria)"
+    ],
+    "risk_level": "High"
+  },
+  {
+    "species": "Pinus",
+    "common_name": "Pine",
+    "region": "Northeast",
+    "pests": [
+      "White Pine Weevil",
+      "Pine Bark Adelgid",
+      "Diplodia Tip Blight"
+    ],
+    "risk_level": "Moderate"
+  }
+]

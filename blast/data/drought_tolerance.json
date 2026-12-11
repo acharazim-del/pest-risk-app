@@ -1,0 +1,1442 @@
+[
+  {
+    "species": "Acer saccharum",
+    "common_name": "Sugar Maple",
+    "drought_tolerance": "Low",
+    "tolerance_score": 7
+  },
+  {
+    "species": "Quercus macrocarpa",
+    "common_name": "Bur Oak",
+    "drought_tolerance": "High",
+    "tolerance_score": 2
+  },
+  {
+    "species": "Ageratum",
+    "common_name": "Ageratum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ailanthus",
+    "common_name": "Ailanthus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus",
+    "common_name": "Almond, Flowering",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hippeastrum",
+    "common_name": "Amaryllis",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pieris",
+    "common_name": "Andromeda, Japanese",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Malus",
+    "common_name": "Apple",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus",
+    "common_name": "Apricot",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Thuja",
+    "common_name": "Arborvitae",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Eruca vesicaria",
+    "common_name": "Arugula",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Fraxinus",
+    "common_name": "Ash",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Asparagus",
+    "common_name": "Asparagus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Aster",
+    "common_name": "Aster",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Astilbe",
+    "common_name": "Astilbe",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rhododendron",
+    "common_name": "Azalea",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Platycodon",
+    "common_name": "Balloon Flower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Berberis",
+    "common_name": "Barberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ocimum",
+    "common_name": "Basil",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Phaseolus",
+    "common_name": "Beans",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Monarda",
+    "common_name": "Beebalm",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Fagus",
+    "common_name": "Beech",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Beta vulgaris",
+    "common_name": "Beets",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Begonia",
+    "common_name": "Begonia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Campanula",
+    "common_name": "Bellflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Betula",
+    "common_name": "Birch",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Celastrus",
+    "common_name": "Bittersweet",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rubus",
+    "common_name": "Blackberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Dicentra",
+    "common_name": "Bleeding Heart",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Vaccinium",
+    "common_name": "Blueberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Parthenocissus tricuspidata",
+    "common_name": "Boston Ivy",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Buxus",
+    "common_name": "Boxwood",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Broccoli",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Brussels Sprouts",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Buddleia",
+    "common_name": "Butterfly Bush",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Asclepias",
+    "common_name": "Butterfly Weed",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Juglans",
+    "common_name": "Butternut",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Cabbage",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cactaceae",
+    "common_name": "Cactus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Calendula",
+    "common_name": "Calendula",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Camellia",
+    "common_name": "Camellia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Canna",
+    "common_name": "Canna",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucumis melo",
+    "common_name": "Cantaloupe",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Dianthus caryophyllus",
+    "common_name": "Carnation",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Daucus carota",
+    "common_name": "Carrot",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Catalpa",
+    "common_name": "Catalpa",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Cauliflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Apium graveolens",
+    "common_name": "Celery",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Chamaecyparis",
+    "common_name": "Chamaecyparis",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Beta vulgaris",
+    "common_name": "Chard",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus",
+    "common_name": "Cherry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Castanea",
+    "common_name": "Chestnut",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Chinese Cabbage",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Dendranthemum",
+    "common_name": "Chrysanthemum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Clematis",
+    "common_name": "Clematis",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Coleus",
+    "common_name": "Coleus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Collards",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Aquilegia",
+    "common_name": "Columbine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Heuchera",
+    "common_name": "Coral Bells",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Coreopsis",
+    "common_name": "Coreopsis",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Zea mays",
+    "common_name": "Corn",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Centaurea",
+    "common_name": "Cornflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cosmos",
+    "common_name": "Cosmos",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cotoneaster",
+    "common_name": "Cotoneaster",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Malus",
+    "common_name": "Crabapple",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Geranium",
+    "common_name": "Cranesbill",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucumis sativus",
+    "common_name": "Cucumber",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucurbita",
+    "common_name": "Cucurbit",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ribes",
+    "common_name": "Currant",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cyclamen",
+    "common_name": "Cyclamen",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Narcissus",
+    "common_name": "Daffodil",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Dahlia",
+    "common_name": "Dahlia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hemerocallis",
+    "common_name": "Daylily",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Delphinium",
+    "common_name": "Delphinium",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rubus",
+    "common_name": "Dewberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cornus",
+    "common_name": "Dogwood",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pseudotsuga",
+    "common_name": "Douglas-fir",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Juniperus",
+    "common_name": "Eastern Red Cedar",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Solanum melongena",
+    "common_name": "Eggplant",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ulmus",
+    "common_name": "Elm",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cichorium",
+    "common_name": "Endive",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Euonymus",
+    "common_name": "Euonymus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Foeniculum vulgare",
+    "common_name": "Fennel",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Filices",
+    "common_name": "Fern",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Abies",
+    "common_name": "Fir",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pyracantha",
+    "common_name": "Firethorn",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Abutilon",
+    "common_name": "Flowering Maple",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Myosotis",
+    "common_name": "Forget-me-not",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Forsythia",
+    "common_name": "Forsythia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Digitalis",
+    "common_name": "Foxglove",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Fuchsia",
+    "common_name": "Fuchsia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Gaillardia",
+    "common_name": "Gaillardia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Gardenia jasminoides",
+    "common_name": "Gardenia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Allium",
+    "common_name": "Garlic",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pelargonium",
+    "common_name": "Geranium",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Gladiolus",
+    "common_name": "Gladiolus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Sinningia speciosa",
+    "common_name": "Gloxinia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ribes",
+    "common_name": "Gooseberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucurbita",
+    "common_name": "Gourds",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Vitis",
+    "common_name": "Grape",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Crataegus",
+    "common_name": "Hawthorn",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Corylus",
+    "common_name": "Hazelnut",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Calluna",
+    "common_name": "Heather",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Tsuga",
+    "common_name": "Hemlock",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hibiscus",
+    "common_name": "Hibiscus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Carya",
+    "common_name": "Hickory",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ilex",
+    "common_name": "Holly",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Alcea rosea",
+    "common_name": "Hollyhock",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Gleditsia",
+    "common_name": "Honeylocust",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lonicera",
+    "common_name": "Honeysuckle",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Aesculus hippocastanum",
+    "common_name": "Horsechestnut",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Armoracia rusticana",
+    "common_name": "Horseradish",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hosta",
+    "common_name": "Hosta",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hyacinthus",
+    "common_name": "Hyacinth",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hydrangea",
+    "common_name": "Hydrangea",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Impatiens",
+    "common_name": "Impatiens",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Iris",
+    "common_name": "Iris",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Hedera helix",
+    "common_name": "Ivy, English",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Juniperus",
+    "common_name": "Juniper",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Kale",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Kerria japonica",
+    "common_name": "Kerria",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Kohlrabi",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Larix",
+    "common_name": "Larch",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Delphinium",
+    "common_name": "Larkspur",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lavendula",
+    "common_name": "Lavender",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Allium",
+    "common_name": "Leek",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lactuca sativa",
+    "common_name": "Lettuce",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Leucothoe",
+    "common_name": "Leucothoe",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Liatris",
+    "common_name": "Liatris",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Syringa",
+    "common_name": "Lilac",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Convallaria",
+    "common_name": "Lily-of-the-valley",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lilium",
+    "common_name": "Lily",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Tilia",
+    "common_name": "Linden",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lobelia",
+    "common_name": "Lobelia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Robinia",
+    "common_name": "Locust",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lupinus",
+    "common_name": "Lupine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Magnolia",
+    "common_name": "Magnolia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Malva",
+    "common_name": "Mallow",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Acer",
+    "common_name": "Maple",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Tagetes",
+    "common_name": "Marigold",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucumis melo",
+    "common_name": "Melon",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Mentha",
+    "common_name": "Mint",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Philadelphus",
+    "common_name": "Mockorange",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Aconitum",
+    "common_name": "Monkshood",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ipomoea",
+    "common_name": "Morning-glory",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Sorbus",
+    "common_name": "Mountain-ash",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Kalmia",
+    "common_name": "Mountain-laurel",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Morus",
+    "common_name": "Mulberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucumis",
+    "common_name": "Muskmelon",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Mustard",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Narcissus",
+    "common_name": "Narcissus",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Tropaeolum",
+    "common_name": "Nasturtium",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus",
+    "common_name": "Nectarine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Impatiens",
+    "common_name": "New Guinea Impatiens",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Araucaria",
+    "common_name": "Norfolk Island Pine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Quercus",
+    "common_name": "Oak",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Abelmoschus",
+    "common_name": "Okra",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Allium",
+    "common_name": "Onion",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Orchidiceae",
+    "common_name": "Orchids",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pachysandra",
+    "common_name": "Pachysandra",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Palmaceae",
+    "common_name": "Palms",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Viola",
+    "common_name": "Pansy",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Petroselinum",
+    "common_name": "Parsley",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pastinaca sativa",
+    "common_name": "Parsnip",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus persica",
+    "common_name": "Peach",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pyrus",
+    "common_name": "Pear",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pisum sativum",
+    "common_name": "Peas",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Penstemon",
+    "common_name": "Penstemon",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Paeonia",
+    "common_name": "Peony",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Peperomia",
+    "common_name": "Peperomia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Capsicum",
+    "common_name": "Pepper",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Vinca minor",
+    "common_name": "Periwinkle",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Petunia",
+    "common_name": "Petunia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Philodendron",
+    "common_name": "Philodendron",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Phlox",
+    "common_name": "Phlox",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Pinus",
+    "common_name": "Pine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Prunus",
+    "common_name": "Plum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Euphorbia pulcherrima",
+    "common_name": "Poinsettia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Populus",
+    "common_name": "Poplar",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Papaver",
+    "common_name": "Poppy",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Solanum tuberosum",
+    "common_name": "Potato",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Primula",
+    "common_name": "Primrose",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ligustrum",
+    "common_name": "Privet",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucurbita",
+    "common_name": "Pumpkin",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Echinacea",
+    "common_name": "Purple Coneflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cydonia",
+    "common_name": "Quince",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Raphanus",
+    "common_name": "Radish",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rubus",
+    "common_name": "Raspberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cercis",
+    "common_name": "Redbud",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rhododendron",
+    "common_name": "Rhododendron",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rheum rhabarbum",
+    "common_name": "Rhubarb",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rosa",
+    "common_name": "Rose",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rosmarinus",
+    "common_name": "Rosemary",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ficus elastica",
+    "common_name": "Rubberplant",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Rudbeckia",
+    "common_name": "Rudbeckia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Rutabaga",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Salvia",
+    "common_name": "Sage",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Salvia",
+    "common_name": "Salvia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Sedum",
+    "common_name": "Sedum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Amelanchier",
+    "common_name": "Shadbush",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Sansevieria",
+    "common_name": "Snakeplant",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Antirrhinum",
+    "common_name": "Snapdragon",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Symphoricarpos",
+    "common_name": "Snowberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Spinacia oleracea",
+    "common_name": "Spinach",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Spirea",
+    "common_name": "Spirea",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Picea",
+    "common_name": "Spruce",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Cucurbita",
+    "common_name": "Squash",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Fragaria",
+    "common_name": "Strawberry",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Helichrysum",
+    "common_name": "Strawflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Helianthus",
+    "common_name": "Sunflower",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Dianthus barbatus",
+    "common_name": "Sweet-William",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lobularia maritima",
+    "common_name": "Sweet Alyssum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Liquidambar",
+    "common_name": "Sweet Gum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lathyrus odoratus",
+    "common_name": "Sweet Pea",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ipomoea batatas",
+    "common_name": "Sweetpotato",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Beta vulgaris",
+    "common_name": "Swiss Chard",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Platanus occidentalis",
+    "common_name": "Sycamore",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Nicotiana",
+    "common_name": "Tobacco, Flowering",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Lycopersicon",
+    "common_name": "Tomato",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Campsis radicans",
+    "common_name": "Trumpetvine",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Tulipa",
+    "common_name": "Tulip",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Liriodendron",
+    "common_name": "Tuliptree",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Brassica",
+    "common_name": "Turnip",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Verbena",
+    "common_name": "Verbena",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Veronica",
+    "common_name": "Veronica",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Viburnum",
+    "common_name": "Viburnum",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Catharanthus roseus",
+    "common_name": "Vinca, Annual",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Viola",
+    "common_name": "Violet",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Parthenocissus quinquefolia",
+    "common_name": "Virginia-creeper",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Juglans",
+    "common_name": "Walnut",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Nymphaea",
+    "common_name": "Waterlily",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Citrullus lanatus",
+    "common_name": "Watermelon",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Ficus benjamina",
+    "common_name": "Weeping Fig",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Weigela",
+    "common_name": "Weigela",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Salix",
+    "common_name": "Willow",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Wisteria",
+    "common_name": "Wisteria",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Achillea",
+    "common_name": "Yarrow",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Taxus",
+    "common_name": "Yew",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Yucca",
+    "common_name": "Yucca",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  },
+  {
+    "species": "Zinnia",
+    "common_name": "Zinnia",
+    "drought_tolerance": "Moderate",
+    "tolerance_score": 3
+  }
+]

@@ -1,0 +1,35 @@
+[
+    {
+        "id": "hamden_lockwood",
+        "name": "Hamden (Lockwood Farm)",
+        "address": "890 Evergreen Avenue, Hamden, CT 06518",
+        "latitude": 41.408364,
+        "longitude": -72.903683,
+        "url": "https://portal.ct.gov/caes/weather-data/weather/weather-data"
+    },
+    {
+        "id": "windsor_valley",
+        "name": "Windsor (Valley Laboratory)",
+        "address": "153 Cook Hill Road, Windsor, CT 06095",
+        "latitude": 41.8741,
+        "longitude": -72.6467,
+        "url": "https://portal.ct.gov/caes/weather-data/weather/weather-data"
+    },
+    {
+        "id": "griswold_research",
+        "name": "Griswold (Research Center)",
+        "address": "190 Sheldon Road, Griswold, CT 06351",
+        "latitude": 41.6115,
+        "longitude": -71.9568,
+        "note": "Coordinates approximated from address",
+        "url": "https://portal.ct.gov/caes/weather-data/weather/weather-data"
+    },
+    {
+        "id": "new_haven_main",
+        "name": "New Haven (Main Laboratories)",
+        "address": "123 Huntington Street, New Haven, CT 06511",
+        "latitude": 41.3297,
+        "longitude": -72.9264,
+        "url": "https://portal.ct.gov/caes"
+    }
+]

@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.L.A.S.T. Pest Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Single column on smaller screens */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 0;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            min-height: 200px;
+            resize: both;
+            overflow: auto;
+            position: relative;
+            width: 100%;
+            /* Default to full width, user resizes */
+            flex-grow: 0;
+            /* Do not force grow, respect manual width */
+            flex-shrink: 0;
+            min-width: 300px;
+            /* Minimum width to prevent squashing */
+        }
+
+        /* Custom Scrollbar for resized containers */
+        .category-section::-webkit-scrollbar,
+        .forecast-section::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .category-section::-webkit-scrollbar-track,
+        .forecast-section::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .category-section::-webkit-scrollbar-thumb,
+        .forecast-section::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .forecast-section {
+            /* Also make forecast movable/resizable */
+            resize: both;
+            overflow: auto;
+            min-height: 200px;
+            border-radius: 16px;
+            /* Ensure border radius matches */
+            width: 100%;
+            flex-grow: 0;
+            flex-shrink: 0;
+            min-width: 300px;
+        }
+
+        /* Explicitly force resize on all known IDs to prevent specificity issues */
+        #forecast-section,
+        #category-turf-insects,
+        #category-turf-diseases,
+        #category-ornamental-insects,
+        #category-ornamental-diseases,
+        #category-misc {
+            resize: both !important;
+            overflow: auto !important;
+            min-height: 200px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px 15px 5px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .category-header:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #a0b5ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 1.6rem;
+        }
+
+        .category-count {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #667eea;
+        }
+
+        .category-toggle {
+            font-size: 1.4rem;
+            color: #a0b5ff;
+            transition: transform 0.3s ease;
+            user-select: none;
+        }
+
+        .category-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .category-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .category-content.collapsed {
+            display: none;
+        }
+
+        /* Pest Card */
+        .pest-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: grab;
+        }
+
+        .pest-card:active {
+            cursor: grabbing;
+        }
+
+        .pest-card.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .pest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .pest-card.minimized .card-body,
+        .pest-card.minimized .card-footer {
+            display: none;
+        }
+
+        /* Card Header */
+        .card-header {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .card-title .scientific-name {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+
+        .risk-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .risk-low {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.4);
+        }
+
+        .risk-moderate {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FFC107;
+            border: 1px solid rgba(255, 193, 7, 0.4);
+        }
+
+        .risk-high {
+            background: rgba(244, 67, 54, 0.2);
+            color: #F44336;
+            border: 1px solid rgba(244, 67, 54, 0.4);
+        }
+
+        .lifecycle-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: rgba(102, 126, 234, 0.15);
+            color: #a0b5ff;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            text-transform: capitalize;
+        }
+
+        .card-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: #667eea;
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 20px;
+        }
+
+        .gdd-info {
+            margin-bottom: 15px;
+        }
+
+        .gdd-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .gdd-label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .forecast-text {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            margin-bottom: 15px;
+        }
+
+        .thresholds {
+            display: flex;
+            justify-content: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .threshold-item {
+            flex: 0 1 auto;
+            min-width: 110px;
+            text-align: center;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        .threshold-label {
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+
+        .threshold-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .data-source {
+            font-size: 0.85rem;
+            color: #a0a0a0;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .validation-alert {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.4);
+            color: #F44336;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🐛 B.L.A.S.T. Pest Dashboard</h1>
+        <p>Real-time pest risk monitoring based on GDD models</p>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-secondary" onclick="window.location.href='/'">← Back to Assessment</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <!-- Location Input -->
+            <div style="display: flex; gap: 5px; align-items: center;">
+                <label style="color: #a0a0a0; font-size: 0.9rem;">Location:</label>
+                <input type="text" id="zipCode" placeholder="Zip Code or Lat,Lon" value="06426"
+                    style="padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #e0e0e0; width: 150px;">
+            </div>
+
+            <!-- Date Input -->
+            <div style="display: flex; gap: 5px; align-items: center;">
+                <label style="color: #a0a0a0; font-size: 0.9rem;">Date:</label>
+                <input type="date" id="dashboardDate"
+                    style="padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #e0e0e0;">
+            </div>
+
+            <!-- Refresh Button -->
+            <button class="btn btn-primary" onclick="refreshDashboard()">🔄 Refresh Data</button>
+
+            <!-- Daily Check Button -->
+            <button class="btn btn-secondary" onclick="triggerDailyCheck()"
+                style="background: rgba(102, 126, 234, 0.2); border: 1px solid rgba(102, 126, 234, 0.4); color: #a0b5ff;">
+                📩 Run Daily Check
+            </button>
+
+            <div style="flex: 1;"></div>
+
+            <button class="btn btn-secondary" onclick="expandAll()">Expand All</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">Collapse All</button>
+
+            <!-- Pest Selector Dropdown -->
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <label style="color: #a0a0a0; font-size: 0.9rem;">Add Pest:</label>
+                <select id="pestSelector" onchange="addPestFromDropdown()"
+                    style="padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #e0e0e0; min-width: 180px;">
+                    <option value="">-- Select a Pest --</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard container for Drag and Drop -->
+    <div id="main-grid" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+        <!-- Sections will be injected here by renderDashboard() -->
+    </div>
+
+    <!-- Hidden original dashboard-grid to keep existing logic references valid until full refactor -->
+    <div id="dashboard" style="display: none;"></div>
+
+    <div class="dashboard-grid" id="dashboard">
+        <div class="loading">
+            <div class="spinner"></div>
+            Loading pest models...
+        </div>
+    </div>
+
+    <!-- No modal needed - using dropdown selector instead -->
+
+    <!-- SortableJS for Drag and Drop -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+
+    <script>
+        let allPests = [];  // All pests from registry
+        let activePests = [];  // Pests currently displayed on dashboard
+        let draggedCard = null;
+
+        // Load pest data on page load
+        async function loadPestData() {
+            try {
+                // Get location and date from inputs
+                const zipCode = document.getElementById('zipCode')?.value || '06517';
+                const date = document.getElementById('dashboardDate')?.value || '';
+
+                // Build query parameters
+                const params = new URLSearchParams();
+                if (zipCode) params.append('location', zipCode);
+                if (date) params.append('date', date);
+
+                const response = await fetch(`/api/pest-models?${params.toString()}`);
+                const data = await response.json();
+                allPests = data.pests || [];
+
+                // Load active pests from localStorage, default to all
+                const savedActivePests = JSON.parse(localStorage.getItem('activePests') || '[]');
+                if (savedActivePests.length > 0) {
+                    activePests = allPests.filter(p => savedActivePests.includes(p.id));
+                } else {
+                    // First time - show all pests
+                    activePests = [...allPests];
+                    saveActivePests();
+                }
+
+                renderDashboard();
+                renderDashboard();
+                populatePestSelector();
+
+                // Fetch Forecast Data separately
+                loadForecastData();
+            } catch (error) {
+                console.error('Error loading pest data:', error);
+                document.getElementById('dashboard').innerHTML = '<div class="loading">Error loading pest models</div>';
+            }
+        }
+
+        // Trigger Daily Check
+        async function triggerDailyCheck() {
+            const btn = document.querySelector('button[onclick="triggerDailyCheck()"]');
+            const originalText = btn.innerHTML;
+            const originalBg = btn.style.background;
+
+            // Get location and date (optional)
+            const zipCode = document.getElementById('zipCode')?.value || '06517';
+            const date = document.getElementById('dashboardDate')?.value || ''; // Defaults to today in backend if empty
+
+            btn.innerHTML = '📩 Running...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/api/run-daily-check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ location: zipCode, date: date })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    btn.innerHTML = '✅ Done!';
+                    btn.style.background = 'rgba(40, 167, 69, 0.2)';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = originalBg;
+                        btn.disabled = false;
+                    }, 3000);
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (e) {
+                console.error(e);
+                btn.innerHTML = '❌ Error';
+                btn.style.background = 'rgba(220, 53, 69, 0.2)';
+                alert('Error running daily check: ' + e.message);
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = originalBg;
+                    btn.disabled = false;
+                }, 3000);
+            }
+        }
+
+        // Refresh dashboard with new parameters
+        async function refreshDashboard() {
+            const btn = document.querySelector('button[onclick="refreshDashboard()"]');
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = '🔄 Fetching...';
+            btn.disabled = true;
+
+            try {
+                await loadPestData();
+            } catch (e) {
+                console.error(e);
+                alert('Error refreshing data');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+
+                // Also refresh forecast
+                loadForecastData();
+            }
+        }
+
+        // Load Forecast Data
+        async function loadForecastData() {
+            try {
+                const zipCode = document.getElementById('zipCode')?.value || '06517';
+                // Simple zip to coords mapping (shared with backend logic broadly)
+                const coordsMap = {
+                    '06517': { lat: 41.38, lon: -72.90 },
+                    '06426': { lat: 41.28, lon: -72.49 } // Essex
+                };
+
+                let lat = 41.38, lon = -72.90;
+                if (coordsMap[zipCode]) {
+                    lat = coordsMap[zipCode].lat;
+                    lon = coordsMap[zipCode].lon;
+                } else if (zipCode.includes(',')) {
+                    const parts = zipCode.split(',');
+                    lat = parseFloat(parts[0]);
+                    lon = parseFloat(parts[1]);
+                }
+
+                const response = await fetch(`/api/forecast?lat=${lat}&lon=${lon}`);
+                const data = await response.json();
+
+                renderForecast(data);
+            } catch (error) {
+                console.error("Forecast Error:", error);
+                document.getElementById('gdd-forecast-body').innerHTML = '<div style="color: #F44336; padding: 10px;">Unavailable</div>';
+                document.getElementById('disease-forecast-body').innerHTML = '<div style="color: #F44336; padding: 10px;">Unavailable</div>';
+            }
+        }
+
+        function renderForecast(data) {
+            if (!data || data.length === 0) return;
+
+            // 1. GDD Forecast Render (Day 7 and Day 14)
+            const day7 = data[7];
+            const day14 = data[13];
+
+            // Format Dates
+            const date7Str = new Date(day7.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const date14Str = new Date(day14.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+            const gddBody = document.getElementById('gdd-forecast-body');
+            gddBody.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Day 7 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                        <div>
+                            <div style="font-size: 0.9rem; color: #a0a0a0;">7-Day Forecast</div>
+                            <div style="font-size: 0.8rem; color: #667eea;">${date7Str}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.6rem; color: #e0e0e0; font-weight: bold;">
+                                ${day7.total_gdd.toFixed(0)} <span style="font-size: 0.9rem; color: #a0a0a0;">+/- ${day7.gdd_error}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 14 -->
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 0.9rem; color: #a0a0a0;">14-Day Forecast</div>
+                            <div style="font-size: 0.8rem; color: #667eea;">${date14Str}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.6rem; color: #a0b5ff; font-weight: bold;">
+                                ${day14.total_gdd.toFixed(0)} <span style="font-size: 0.9rem; color: #a0a0a0;">+/- ${day14.gdd_error}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 2. Disease Forecast Render (Grid: Days 2,4,6,8,10,12,14)
+            const daysToSHow = [2, 4, 6, 8, 10, 12, 14];
+
+            // Helper to format date as "Mon, 2/23"
+            const formatDateForHeader = (dateStr) => {
+                if (!dateStr) return '';
+                const d = new Date(dateStr);
+                return d.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+            };
+
+            let gridHtml = `
+                <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;">
+                    <!-- Header Row -->
+                    ${daysToSHow.map(d => {
+                const dayData = data[d - 1];
+                const dateLabel = dayData ? formatDateForHeader(dayData.date) : `Day ${d}`;
+                return `<div style="font-size: 0.75rem; color: #a0a0a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${dateLabel}">${dateLabel}</div>`;
+            }).join('')}
+                    
+                    <!-- Dollar Spot Row -->
+                    ${daysToSHow.map(d => {
+                const day = data[d - 1]; // 0-indexed
+                const risk = day ? day.dollar_spot_risk : 'Low';
+                const color = risk === 'High' ? '#F44336' : (risk === 'Moderate' ? '#FFC107' : '#4CAF50');
+                return `
+                            <div title="Dollar Spot: ${risk}" style="
+                                height: 25px; 
+                                background: ${color}40; 
+                                border: 1px solid ${color}; 
+                                border-radius: 4px;
+                                display: flex; align-items: center; justify-content: center;
+                                font-size: 0.7rem; color: ${color}; font-weight: bold;">
+                                DS
+                            </div>`;
+            }).join('')}
+
+                    <!-- Red Thread Row -->
+                    ${daysToSHow.map(d => {
+                const day = data[d - 1]; // 0-indexed
+                const risk = day ? day.red_thread_risk : 'Low';
+                const color = risk === 'High' ? '#F44336' : (risk === 'Moderate' ? '#FFC107' : '#4CAF50');
+                return `
+                            <div title="Red Thread: ${risk}" style="
+                                height: 25px; 
+                                background: ${color}40; 
+                                border: 1px solid ${color}; 
+                                border-radius: 4px;
+                                display: flex; align-items: center; justify-content: center;
+                                font-size: 0.7rem; color: ${color}; font-weight: bold;">
+                                RT
+                            </div>`;
+            }).join('')}
+                </div>
+            `;
+
+            const diseaseBody = document.getElementById('disease-forecast-body');
+            diseaseBody.innerHTML = gridHtml;
+        }
+
+        // Render dashboard
+        function renderDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = '';
+
+            // Group pests by type and sort by risk level (descending) within each group
+            // Turfgrass Insects
+            const turfInsects = activePests
+                .filter(p => p.pest_type === 'turfgrass' && p.category === 'insect')
+                .sort((a, b) => (b.current_assessment?.risk || 0) - (a.current_assessment?.risk || 0) || a.name.localeCompare(b.name));
+
+            // Turfgrass Diseases
+            const turfDiseases = activePests
+                .filter(p => p.pest_type === 'turfgrass' && p.category === 'disease')
+                .sort((a, b) => (b.current_assessment?.risk || 0) - (a.current_assessment?.risk || 0) || a.name.localeCompare(b.name));
+
+            // Ornamental Insects
+            const ornamentalInsects = activePests
+                .filter(p => p.pest_type === 'ornamental' && p.category === 'insect')
+                .sort((a, b) => (b.current_assessment?.risk || 0) - (a.current_assessment?.risk || 0) || a.name.localeCompare(b.name));
+
+            // Ornamental Diseases
+            const ornamentalDiseases = activePests
+                .filter(p => p.pest_type === 'ornamental' && p.category === 'disease')
+                .sort((a, b) => (b.current_assessment?.risk || 0) - (a.current_assessment?.risk || 0) || a.name.localeCompare(b.name));
+
+            // Misc Pests (fallback)
+            const miscPests = activePests
+                .filter(p => !p.pest_type || (p.pest_type !== 'turfgrass' && p.pest_type !== 'ornamental'))
+                .sort((a, b) => (b.current_assessment?.risk || 0) - (a.current_assessment?.risk || 0) || a.name.localeCompare(b.name));
+
+            // Create category sections elements
+            const sections = [];
+
+            // 1. Forecast Section (Always present)
+            sections.push(createForecastSection());
+
+            // 2. Pest Categories
+            if (turfInsects.length > 0) {
+                sections.push(createCategorySection('turf-insects', '🌱 Turfgrass Insects', turfInsects));
+            }
+            if (turfDiseases.length > 0) {
+                sections.push(createCategorySection('turf-diseases', '🍄 Turfgrass Diseases', turfDiseases));
+            }
+            if (ornamentalInsects.length > 0) {
+                sections.push(createCategorySection('ornamental-insects', '🐛 Ornamental Insects', ornamentalInsects));
+            }
+            if (ornamentalDiseases.length > 0) {
+                sections.push(createCategorySection('ornamental-diseases', '🥀 Ornamental Diseases', ornamentalDiseases));
+            }
+            if (miscPests.length > 0) {
+                sections.push(createCategorySection('misc', '🐛 Other Pests', miscPests));
+            }
+
+            // 3. Clear and Populate main-grid
+            const container = document.getElementById('main-grid');
+            container.innerHTML = '';
+
+            // 4. Sort based on saved order
+            const savedOrder = JSON.parse(localStorage.getItem('sectionOrder') || '[]');
+
+            // Map sections by ID for easy lookup
+            const sectionMap = {};
+            sections.forEach(s => sectionMap[s.id] = s);
+
+            // Append in saved order
+            savedOrder.forEach(id => {
+                if (sectionMap[id]) {
+                    container.appendChild(sectionMap[id]);
+                    delete sectionMap[id]; // Remove so we don't append twice
+                }
+            });
+
+            // Append remaining sections (newly appearing ones)
+            Object.values(sectionMap).forEach(s => container.appendChild(s));
+
+
+            // Initialize Sortable on main-grid for movable sections
+            new Sortable(document.getElementById('main-grid'), {
+                animation: 150,
+                handle: '.forecast-header, .category-header', // Use headers as drag handles
+                ghostClass: 'sortable-ghost',
+                onEnd: function (evt) {
+                    saveSectionOrder(); // Save order when drag ends
+                }
+            });
+
+            // Also make pest cards sortable within sections
+            document.querySelectorAll('.category-content').forEach(el => {
+                new Sortable(el, {
+                    group: 'pests', // Allow moving between sections
+                    animation: 150,
+                    ghostClass: 'sortable-ghost'
+                });
+            });
+
+            // Restore minimized states and sizes
+            restoreCardStates();
+            restoreSectionSizes(); // New: restore sizes
+
+            // Observe Resizing
+            setupResizeObserver();
+        }
+
+        // --- Layout Persistence ---
+
+        function setupResizeObserver() {
+            const observer = new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    const id = entry.target.id;
+                    if (id) {
+                        saveSectionSize(id, entry.contentRect.width, entry.contentRect.height);
+                    }
+                }
+            });
+
+            // Observe all resizable sections
+            document.querySelectorAll('.category-section, .forecast-section').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Debounce save function to avoid spamming localStorage
+        let resizeTimeout;
+        function saveSectionSize(id, width, height) {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const sizes = JSON.parse(localStorage.getItem('sectionSizes') || '{}');
+                sizes[id] = { width, height };
+                localStorage.setItem('sectionSizes', JSON.stringify(sizes));
+            }, 500);
+        }
+
+        function restoreSectionSizes() {
+            const sizes = JSON.parse(localStorage.getItem('sectionSizes') || '{}');
+            Object.entries(sizes).forEach(([id, size]) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    // Use style properties, ensure px units
+                    // We set explicit width/height to override CSS if saved
+                    // Note: 'resize: both' works best with explicit dimensions
+                    el.style.width = `${size.width}px`;
+                    el.style.height = `${size.height}px`;
+                }
+            });
+        }
+
+        function saveSectionOrder() {
+            const container = document.getElementById('main-grid');
+            // Get IDs of direct children
+            const order = Array.from(container.children).map(child => child.id).filter(id => id);
+            localStorage.setItem('sectionOrder', JSON.stringify(order));
+        }
+
+
+
+        // Create Forecast Section ID
+        function createForecastSection() {
+            const section = document.createElement('div');
+            section.className = 'forecast-section';
+            section.id = 'forecast-section';
+            section.innerHTML = `
+                <div class="forecast-header"
+                    style="cursor: move; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px 8px 0 0; border: 1px solid rgba(255,255,255,0.1); border-bottom: none; display: flex; align-items: center; justify-content: space-between;">
+                    <span style="font-weight: 600; color: #a0b5ff;">🔮 14-Day Forecasts</span>
+                    <span style="color: #a0a0a0; font-size: 0.8rem;">:: Drag to Reorder</span>
+                </div>
+                <div class="forecast-grid"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 0 0 16px 16px;">
+
+                    <!-- GDD Forecast Card (Left) -->
+                    <div class="pest-card" id="gdd-forecast-card" style="min-height: 150px;">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span style="font-size: 1.5rem;">🌡️</span>
+                                <h3>14-Day GDD Forecast</h3>
+                            </div>
+                        </div>
+                        <div class="card-body" id="gdd-forecast-body">
+                            <div class="loading" style="padding: 20px;">Loading forecast...</div>
+                        </div>
+                    </div>
+
+                    <!-- Disease Forecast Card (Right) -->
+                    <div class="pest-card" id="disease-forecast-card" style="min-height: 150px;">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span style="font-size: 1.5rem;">🍄</span>
+                                <h3>Disease Risk Outlook</h3>
+                            </div>
+                        </div>
+                        <div class="card-body" id="disease-forecast-body">
+                            <div class="loading" style="padding: 20px;">Loading outlook...</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return section;
+        }
+
+        // Create a category section with collapsible header
+        function createCategorySection(id, title, pests) {
+            const section = document.createElement('div');
+            section.className = 'category-section';
+            section.id = `category-${id}`;
+
+            // Check if this category was collapsed (stored in localStorage)
+            const collapsedCategories = JSON.parse(localStorage.getItem('collapsedCategories') || '[]');
+            const isCollapsed = collapsedCategories.includes(id);
+
+            section.innerHTML = `
+                <div class="category-header" onclick="toggleCategory('${id}')">
+                    <div class="category-title">
+                        <span class="category-icon">${title.split(' ')[0]}</span>
+                        <span>${title.substring(2)}</span>
+                        <span class="category-count">${pests.length}</span>
+                    </div>
+                    <div class="category-toggle ${isCollapsed ? 'collapsed' : ''}">▼</div>
+                </div>
+                <div class="category-content ${isCollapsed ? 'collapsed' : ''}" id="content-${id}"></div>
+            `;
+
+            // Add pest cards to the category content
+            const contentDiv = section.querySelector('.category-content');
+            pests.forEach(pest => {
+                const card = createPestCard(pest);
+                contentDiv.appendChild(card);
+            });
+
+            return section;
+        }
+
+        // Toggle category collapse state
+        function toggleCategory(categoryId) {
+            const content = document.getElementById(`content-${categoryId}`);
+            const toggle = document.querySelector(`#category-${categoryId} .category-toggle`);
+
+            content.classList.toggle('collapsed');
+            toggle.classList.toggle('collapsed');
+
+            // Save state to localStorage
+            const collapsedCategories = JSON.parse(localStorage.getItem('collapsedCategories') || '[]');
+            const index = collapsedCategories.indexOf(categoryId);
+
+            if (content.classList.contains('collapsed')) {
+                if (index === -1) collapsedCategories.push(categoryId);
+            } else {
+                if (index > -1) collapsedCategories.splice(index, 1);
+            }
+
+            localStorage.setItem('collapsedCategories', JSON.stringify(collapsedCategories));
+        }
+
+        // Create pest card element
+        function createPestCard(pest) {
+            const card = document.createElement('div');
+            card.className = 'pest-card';
+            card.setAttribute('data-pest-id', pest.id);
+            card.setAttribute('draggable', 'true');
+
+            // Get risk assessment
+            const assessment = pest.current_assessment || { risk: 1, message: 'Loading...', gdd: 0 };
+            const riskClass = assessment.risk === 3 ? 'high' : (assessment.risk === 2 ? 'moderate' : 'low');
+            const riskLabel = assessment.risk === 3 ? 'High' : (assessment.risk === 2 ? 'Moderate' : 'Low');
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="card-title">
+                        <div>
+                            <h3>${pest.name}</h3>
+                            <div class="scientific-name">${pest.scientific_name}</div>
+                            ${pest.life_cycle_type ? `<div style="margin-top: 5px;"><span class="lifecycle-badge">${pest.life_cycle_type.replace('_', ' ')}</span></div>` : ''}
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="risk-badge risk-${riskClass}">${riskLabel} Risk</span>
+                        <div class="card-controls">
+                            <button class="icon-btn" onclick="toggleMinimize('${pest.id}')" title="Minimize">−</button>
+                            <button class="icon-btn" onclick="removePest('${pest.id}')" title="Remove">×</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    ${assessment.gdd !== null ? `
+                    <div class="gdd-info">
+                        <div class="gdd-value">${assessment.gdd.toFixed(0)} GDD</div>
+                        <div class="gdd-label">Growing Degree Days (Base ${pest.data_requirements.gdd_base}°F)</div>
+                    </div>
+                    ` : ''}
+                    <div class="forecast-text">
+                        ${assessment.message}
+                    </div>
+                    ${pest.thresholds ? `
+                    <div class="thresholds">
+                        ${Object.entries(pest.thresholds).map(([level, range]) => `
+                            <div class="threshold-item">
+                                <div class="threshold-label">${level}</div>
+                                <div class="threshold-value">${range.min}-${range.max}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ` : ''}
+                </div>
+                <div class="card-footer">
+                    <div class="data-source">📚 ${pest.data_source}</div>
+                </div>
+            `;
+
+            // Drag events
+            card.addEventListener('dragstart', handleDragStart);
+            card.addEventListener('dragover', handleDragOver);
+            card.addEventListener('drop', handleDrop);
+            card.addEventListener('dragend', handleDragEnd);
+
+            return card;
+        }
+
+        // Drag and Drop handlers
+        function handleDragStart(e) {
+            draggedCard = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDrop(e) {
+            e.stopPropagation();
+            e.preventDefault();
+
+            if (draggedCard !== this) {
+                const dashboard = document.getElementById('dashboard');
+                const allCards = [...dashboard.querySelectorAll('.pest-card')];
+                const draggedIndex = allCards.indexOf(draggedCard);
+                const targetIndex = allCards.indexOf(this);
+
+                if (draggedIndex < targetIndex) {
+                    this.parentNode.insertBefore(draggedCard, this.nextSibling);
+                } else {
+                    this.parentNode.insertBefore(draggedCard, this);
+                }
+
+                saveCardOrder();
+            }
+
+            return false;
+        }
+
+        function handleDragEnd() {
+            this.classList.remove('dragging');
+            draggedCard = null;
+        }
+
+        // Toggle minimize
+        function toggleMinimize(pestId) {
+            const card = document.querySelector(`[data-pest-id="${pestId}"]`);
+            card.classList.toggle('minimized');
+            saveCardStates();
+        }
+
+        // Expand/Collapse all
+        function expandAll() {
+            document.querySelectorAll('.pest-card').forEach(card => {
+                card.classList.remove('minimized');
+            });
+            saveCardStates();
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.pest-card').forEach(card => {
+                card.classList.add('minimized');
+            });
+            saveCardStates();
+        }
+
+        // Save/restore states
+        function saveCardStates() {
+            const states = {};
+            document.querySelectorAll('.pest-card').forEach(card => {
+                const id = card.getAttribute('data-pest-id');
+                states[id] = {
+                    minimized: card.classList.contains('minimized')
+                };
+            });
+            localStorage.setItem('pestCardStates', JSON.stringify(states));
+        }
+
+        function restoreCardStates() {
+            const states = JSON.parse(localStorage.getItem('pestCardStates') || '{}');
+            Object.entries(states).forEach(([id, state]) => {
+                const card = document.querySelector(`[data-pest-id="${id}"]`);
+                if (card && state.minimized) {
+                    card.classList.add('minimized');
+                }
+            });
+        }
+
+        function saveCardOrder() {
+            const order = [...document.querySelectorAll('.pest-card')].map(card =>
+                card.getAttribute('data-pest-id')
+            );
+            localStorage.setItem('pestCardOrder', JSON.stringify(order));
+        }
+
+        // Remove pest from dashboard (not from registry)
+        function removePest(pestId) {
+            if (!confirm('Remove this pest from the dashboard?')) return;
+
+            activePests = activePests.filter(p => p.id !== pestId);
+            saveActivePests();
+            renderDashboard();
+            populatePestSelector();
+        }
+
+        // Add pest from dropdown
+        function addPestFromDropdown() {
+            const selector = document.getElementById('pestSelector');
+            const pestId = selector.value;
+
+            if (!pestId) return;
+
+            // Check if already active
+            if (activePests.some(p => p.id === pestId)) {
+                alert('This pest is already on the dashboard!');
+                selector.value = '';
+                return;
+            }
+
+            // Add to active pests
+            const pestToAdd = allPests.find(p => p.id === pestId);
+            if (pestToAdd) {
+                activePests.push(pestToAdd);
+                saveActivePests();
+                renderDashboard();
+                populatePestSelector();
+            }
+
+            selector.value = '';
+        }
+
+        // Populate pest selector with non-active pests
+        function populatePestSelector() {
+            const selector = document.getElementById('pestSelector');
+            selector.innerHTML = '<option value="">-- Select a Pest --</option>';
+
+            const availablePests = allPests.filter(p => !activePests.some(ap => ap.id === p.id));
+            availablePests.sort((a, b) => a.name.localeCompare(b.name));
+
+            availablePests.forEach(pest => {
+                const option = document.createElement('option');
+                option.value = pest.id;
+                option.textContent = `${pest.name} (${pest.scientific_name})`;
+                selector.appendChild(option);
+            });
+        }
+
+        // Save active pests to localStorage
+        function saveActivePests() {
+            const activeIds = activePests.map(p => p.id);
+            localStorage.setItem('activePests', JSON.stringify(activeIds));
+        }
+
+
+
+
+        // Initialize
+        loadPestData();
+    </script>
+</body>
+
+</html>

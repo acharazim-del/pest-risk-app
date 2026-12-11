@@ -1,0 +1,1052 @@
+{
+  "pests": [
+    {
+      "id": "winter_moth",
+      "name": "Winter Moth",
+      "scientific_name": "Operophtera brumata",
+      "description": "Early spring defoliator of landscape trees",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 20
+        },
+        "moderate": {
+          "min": 20,
+          "max": 50
+        },
+        "high": {
+          "min": 50,
+          "max": 400
+        },
+        "moderate_late": {
+          "min": 400,
+          "max": 600
+        },
+        "low_late": {
+          "min": 600,
+          "max": 9999
+        }
+      },
+      "data_source": "UMass Extension - Winter Moth Management",
+      "data_source_url": "https://ag.umass.edu/landscape/fact-sheets/winter-moth",
+      "region": "Southern New England",
+      "notes": "Egg hatch at 20-50 GDD (late March-April). Peak larval feeding 50-400 GDD coincides with bud break. Larvae pupate in soil by June. One generation per year. Primarily impacts landscape ornamentals (oak, maple, cherry) not turfgrass.",
+      "enabled": true,
+      "order": 0
+    },
+    {
+      "id": "armyworm",
+      "name": "Armyworm",
+      "scientific_name": "Spodoptera spp.",
+      "description": "Larval feeding on turf and foliage",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "single_peak",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 150
+        },
+        "moderate": {
+          "min": 150,
+          "max": 250
+        },
+        "high": {
+          "min": 250,
+          "max": 900
+        },
+        "moderate_late": {
+          "min": 900,
+          "max": 1200
+        },
+        "low_late": {
+          "min": 1200,
+          "max": 9999
+        }
+      },
+      "data_source": "UConn Extension - Integrated Pest Management",
+      "data_source_url": "https://ipm.uconn.edu/documents/view.php?id=1427",
+      "region": "Connecticut",
+      "notes": "Peak larval feeding 250-900 GDD. Activity declines after 900 GDD as early generations mature. Does not overwinter in Northeast - migrates from south in late summer. GDD models help time control when larvae are young.",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "ataenius",
+      "name": "Ataenius",
+      "scientific_name": "Ataenius spretulus",
+      "description": "Black turfgrass ataenius beetle",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 200
+        },
+        "high_gen1": {
+          "min": 200,
+          "max": 550
+        },
+        "moderate": {
+          "min": 550,
+          "max": 1200
+        },
+        "high_gen2": {
+          "min": 1200,
+          "max": 1800
+        },
+        "low_late": {
+          "min": 1800,
+          "max": 9999
+        }
+      },
+      "data_source": "Michigan State University GDD Tracker",
+      "data_source_url": "https://gddtracker.msu.edu/",
+      "region": "Great Lakes (validated for New England use)",
+      "notes": "Bi-modal activity: First generation adult flight 200-550 GDD (peak damage). Second generation emerges mid-July at 1200-1800 GDD. Two generations per year in warm climates. Adults emerge when redbud blooms (April).",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "cutworm",
+      "name": "Cutworm",
+      "scientific_name": "Noctuidae spp.",
+      "description": "Larval feeding window on turf",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "overlapping",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 200
+        },
+        "moderate": {
+          "min": 200,
+          "max": 300
+        },
+        "high": {
+          "min": 300,
+          "max": 9999
+        }
+      },
+      "data_source": "UConn Extension - Integrated Pest Management",
+      "data_source_url": "https://ipm.uconn.edu/documents/view.php?id=1426",
+      "region": "Connecticut",
+      "notes": "Peak larval feeding 300+ GDD50. Black cutworm moths monitored via pheromone traps. Most active in spring. Biological controls include Steinernema carpocapsae nematodes and Bacillus thuringiensis.",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "white_grub",
+      "name": "White Grub",
+      "scientific_name": "Scarabaeidae larvae",
+      "description": "Young grub feeding on roots",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 700
+        },
+        "moderate": {
+          "min": 700,
+          "max": 900
+        },
+        "high": {
+          "min": 900,
+          "max": 1800
+        },
+        "moderate_late": {
+          "min": 1800,
+          "max": 2200
+        },
+        "low_late": {
+          "min": 2200,
+          "max": 9999
+        }
+      },
+      "data_source": "UMass Extension - White Grub Management",
+      "data_source_url": "https://ag.umass.edu/landscape/fact-sheets/white-grub-management-in-turf",
+      "region": "Southern New England",
+      "notes": "Adult emergence at ~970 GDD, peak flight 1000-1500 GDD (early-mid July in CT). Adult activity declines after 1800 GDD. Young grubs feed late summer/fall. Full development cycle 1029-2154 GDD. Preventive treatments most effective mid-April to early June.",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "chinch_bug",
+      "name": "Chinch Bug",
+      "scientific_name": "Blissus leucopterus",
+      "description": "Turf feeding insect, hot-dry conditions",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "overlapping",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 200
+        },
+        "moderate": {
+          "min": 200,
+          "max": 500
+        },
+        "high": {
+          "min": 500,
+          "max": 9999
+        }
+      },
+      "data_source": "University of New Hampshire Extension",
+      "data_source_url": "https://extension.unh.edu/resource/hairy-chinch-bug-fact-sheet",
+      "region": "Southern New England",
+      "notes": "Thrives in hot, dry conditions on drought-stressed turf. Two generations per year in warmer climates. Peak activity 500+ GDD50. Prefer sunny, dry areas. Damage appears as irregular yellow-brown patches.",
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "dollar_spot",
+      "name": "Dollar Spot",
+      "scientific_name": "Clarireedia spp.",
+      "description": "Common turfgrass disease causing small circular patches",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 5
+      },
+      "model_details": {
+        "type": "Smith-Kerns Model",
+        "parameters": {
+          "window_hours": 120,
+          "favorable_temp_range": [
+            60,
+            85
+          ],
+          "favorable_rh_min": 85,
+          "probability_thresholds": {
+            "low": 10,
+            "moderate": 20
+          }
+        }
+      },
+      "data_source": "Smith-Kerns Dollar Spot Prediction Model",
+      "data_source_url": "https://turf.wisc.edu/dollar-spot-prediction-model/",
+      "region": "Cool-season turfgrass regions",
+      "notes": "True published Smith-Kerns (2018) logistic regression (logit = -11.4041 + 0.0894*RH + 0.1932*T_C) on 5-day mean; active 50-95\u00b0F; 20% preventive spray threshold.",
+      "enabled": true,
+      "order": 6
+    },
+    {
+      "id": "brown_patch",
+      "name": "Brown Patch",
+      "scientific_name": "Rhizoctonia solani",
+      "description": "Major warm-weather disease causing large brown circular patches",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "leaf_wetness": true,
+        "historical_days": 2
+      },
+      "model_details": {
+        "type": "Fidanza Model",
+        "parameters": {
+          "window_hours": 48,
+          "favorable_night_temp_min": 60,
+          "favorable_day_temp_min": 85,
+          "severe_night_temp": 70,
+          "severe_day_temp": 90,
+          "leaf_wetness_moderate": 10,
+          "leaf_wetness_severe": 20,
+          "rh_threshold": 85
+        }
+      },
+      "data_source": "NCSU TurfFiles, Fidanza Model",
+      "data_source_url": "https://content.ces.ncsu.edu/brown-patch",
+      "region": "All turfgrass regions",
+      "notes": "Most severe with night temps >70\u00b0F, day temps >90\u00b0F, and extended leaf wetness (10-12+ hours). High humidity critical. Most damaging summer disease.",
+      "enabled": true,
+      "order": 7
+    },
+    {
+      "id": "red_thread",
+      "name": "Red Thread",
+      "scientific_name": "Laetisaria fuciformis",
+      "description": "Cool-season disease with distinctive red/pink thread-like structures",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 3
+      },
+      "model_details": {
+        "type": "Temperature-Moisture Model",
+        "parameters": {
+          "window_hours": 72,
+          "favorable_temp_min": 59,
+          "favorable_temp_max": 77,
+          "optimal_temp": 70,
+          "rh_threshold": 85,
+          "favorable_hours_moderate": 18,
+          "favorable_hours_high": 36
+        }
+      },
+      "data_source": "Penn State Extension, NCSU TurfFiles",
+      "data_source_url": "https://extension.psu.edu/red-thread-of-turfgrass",
+      "region": "Cool-season turfgrass regions",
+      "notes": "Southern CT coastal calibrated: active 40-80\u00b0F, peak 60-75\u00b0F with prolonged leaf wetness (>=10-14h/day or RH>=85%) on slow-growing, low-nitrogen turf.",
+      "enabled": true,
+      "order": 8
+    },
+    {
+      "id": "summer_patch",
+      "name": "Summer Patch",
+      "scientific_name": "Magnaporthiopsis poae",
+      "description": "Root and crown disease causing circular dead patches in summer heat",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "turfgrass",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "historical_days": 7
+      },
+      "model_details": {
+        "type": "Temperature Stress Model",
+        "parameters": {
+          "window_hours": 168,
+          "symptom_temp_min": 83,
+          "symptom_temp_optimal": 90,
+          "hours_above_83_moderate": 60,
+          "hours_above_90_high": 48,
+          "avg_temp_moderate": 80,
+          "avg_temp_high": 85
+        },
+        "notes": "Soil temp 65-70\u00b0F triggers infection; air temp 83-95\u00b0F causes symptom expression"
+      },
+      "data_source": "Penn State Extension, NCSU TurfFiles",
+      "data_source_url": "https://extension.psu.edu/summer-patch-of-turfgrass",
+      "region": "Transition zone and northern turfgrass regions",
+      "notes": "Dual-stage: Preventive 65\u00b0F 5-day mean 2-inch soil temperature trigger (Apr-Jun) + summer heat/drought symptom expression (Jul-Sep).",
+      "enabled": true,
+      "order": 9
+    },
+    {
+      "id": "apple_scab",
+      "name": "Apple Scab",
+      "scientific_name": "Venturia inaequalis",
+      "description": "Fungal disease causing olive-green spots on leaves/fruit",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 5
+      },
+      "model_details": {
+        "type": "Modified Mills Table",
+        "parameters": {
+          "wetness_threshold": "variable"
+        }
+      },
+      "data_source": "Cornell/UMass Extension",
+      "data_source_url": "https://ag.umass.edu/landscape/fact-sheets/apple-scab",
+      "region": "Northeast",
+      "notes": "Primary infection window: Green Tip to Fruit Set. Ascospores released during rain. Severity depends on leaf wetness duration relative to temperature.",
+      "enabled": true,
+      "order": 10
+    },
+    {
+      "id": "dogwood_anthracnose",
+      "name": "Dogwood Anthracnose",
+      "scientific_name": "Discula destructiva",
+      "description": "Serious fungal disease of flowering dogwood",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 3
+      },
+      "model_details": {
+        "type": "Cool-Wet threshold",
+        "parameters": {
+          "temp_optimal": "50-70F"
+        }
+      },
+      "data_source": "UMass Extension",
+      "data_source_url": "https://ag.umass.edu/landscape/fact-sheets/dogwood-anthracnose",
+      "region": "Northeast",
+      "notes": "Favored by cool, wet weather. Symptoms include leaf spots, twig dieback. Heat (>85F) suppresses the fungus.",
+      "enabled": true,
+      "order": 11
+    },
+    {
+      "id": "cedar_apple_rust",
+      "name": "Cedar-Apple Rust",
+      "scientific_name": "Gymnosporangium juniperi-virginianae",
+      "description": "Rust fungus requiring two hosts (Juniper & Apple)",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 2
+      },
+      "model_details": {
+        "type": "Temp-Wetness threshold",
+        "parameters": {
+          "temp_optimal": "55-75F"
+        }
+      },
+      "data_source": "Connecticut Agricultural Experiment Station",
+      "data_source_url": "https://portal.ct.gov/CAES/Fact-Sheets/Plant-Pathology/Cedar-Apple-Rust",
+      "region": "Connecticut",
+      "notes": "Infection occurs during warm spring rains (Orange telial horns on juniper release spores). Symptoms on apple appear weeks later.",
+      "enabled": true,
+      "order": 12
+    },
+    {
+      "id": "brown_rot",
+      "name": "Brown Rot (Cherry)",
+      "scientific_name": "Monilinia fructicola",
+      "description": "Blossom blight and fruit rot of stone fruits",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "historical_days": 1
+      },
+      "model_details": {
+        "type": "Warm-Wet threshold",
+        "parameters": {
+          "temp_optimal": "68-77F"
+        }
+      },
+      "data_source": "Penn State Extension",
+      "data_source_url": "https://extension.psu.edu/brown-rot-of-stone-fruit",
+      "region": "Northeast",
+      "notes": "Critical infection periods: Bloom (Blossom Blight) and Fruit Ripening. Warm, wet weather drives infection.",
+      "enabled": true,
+      "order": 13
+    },
+    {
+      "id": "hemlock_elongate_scale",
+      "name": "Hemlock Elongate Scale",
+      "scientific_name": "Fiorinia externa",
+      "description": "Armored scale pest of hemlock and fir",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 360
+        },
+        "high_gen1": {
+          "min": 360,
+          "max": 700
+        },
+        "moderate": {
+          "min": 700,
+          "max": 2500
+        },
+        "high_gen2": {
+          "min": 2500,
+          "max": 3000
+        }
+      },
+      "data_source": "Penn State Extension",
+      "data_source_url": "https://extension.psu.edu/elongate-hemlock-scale",
+      "region": "Northeast",
+      "notes": "Crawlers emerge late May-June (360-700 GDD). Second generation in September (2500+ GDD). Overlaps with HWA but timing differs.",
+      "enabled": true,
+      "order": 20
+    },
+    {
+      "id": "hemlock_woolly_adelgid",
+      "name": "Hemlock Woolly Adelgid",
+      "scientific_name": "Adelges tsugae",
+      "description": "Serious pest causing hemlock decline",
+      "model_type": "hybrid",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 50
+        },
+        "moderate_eggs": {
+          "min": 50,
+          "max": 200
+        },
+        "high_crawlers": {
+          "min": 200,
+          "max": 500
+        },
+        "moderate_aestivation": {
+          "min": 500,
+          "max": 2500
+        }
+      },
+      "data_source": "UMass Extension / Cornell",
+      "data_source_url": "https://ag.umass.edu/landscape/fact-sheets/hemlock-woolly-adelgid",
+      "region": "Northeast",
+      "notes": "Cool-season feeder (Oct-May), spring crawlers 200-500 GDD50, summer aestivation (LOW risk Jun-Sep), fall reactivation Oct-Nov, winter cold mortality <= -5\u00b0F.",
+      "enabled": true,
+      "order": 21
+    },
+    {
+      "id": "prunicola_scale",
+      "name": "White Prunicola Scale",
+      "scientific_name": "Pseudaulacaspis prunicola",
+      "description": "Armored scale of cherry, lilac, and privet",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "dormant_oil": {
+          "min": 35,
+          "max": 145,
+          "label": "dormant oil window"
+        },
+        "moderate_early_scout": {
+          "min": 350,
+          "max": 706,
+          "label": "early hatch / sticky-tape scout"
+        },
+        "high_gen1": {
+          "min": 707,
+          "max": 1151,
+          "label": "1st-gen peak crawlers"
+        },
+        "high_gen2": {
+          "min": 1500,
+          "max": 2000,
+          "label": "2nd-gen peak crawlers"
+        }
+      },
+      "data_source": "University of Maryland Extension",
+      "data_source_url": "https://extension.umd.edu/resource/white-prunicola-scale",
+      "region": "Mid-Atlantic / Northeast",
+      "notes": "UMass/Cornell/CT Guide: Dormant oil 35-145; early hatch scout 350-707; 1st-gen peak crawlers 707-1151; 2nd-gen crawlers 1500-2000 GDD50.",
+      "enabled": true,
+      "order": 22
+    },
+    {
+      "id": "magnolia_scale",
+      "name": "Magnolia Scale",
+      "scientific_name": "Neolecanium cornuparvum",
+      "description": "Largest soft scale in US, impacts Magnolia",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "dormant_oil": {
+          "min": 10,
+          "max": 200,
+          "label": "dormant/early-spring oil window"
+        },
+        "moderate_onset": {
+          "min": 1850,
+          "max": 2154,
+          "label": "crawler emergence onset (OSU 1938)"
+        },
+        "high_crawlers": {
+          "min": 2155,
+          "max": 2800,
+          "label": "peak crawler spray window (soap/oil/IGR)"
+        },
+        "low_late": {
+          "min": 2801,
+          "max": 9999,
+          "label": "settled fall nymphs"
+        }
+      },
+      "data_source": "Penn State Extension",
+      "data_source_url": "https://extension.psu.edu/magnolia-scale",
+      "region": "Northeast",
+      "notes": "OSU Herms / UMass / CT Guide: Onset ~1850-1938 GDD50; peak crawler spray window 2155-2800 GDD50 (late Aug-Sep).",
+      "enabled": true,
+      "order": 23
+    },
+    {
+      "id": "euonymus_scale",
+      "name": "Euonymus Scale",
+      "scientific_name": "Unaspis euonymi",
+      "description": "Common armored scale of winged euonymus and pachysandra",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 400
+        },
+        "high_gen1": {
+          "min": 400,
+          "max": 600
+        },
+        "moderate": {
+          "min": 600,
+          "max": 800
+        },
+        "high_gen2": {
+          "min": 800,
+          "max": 1200
+        }
+      },
+      "data_source": "Penn State Extension",
+      "data_source_url": "https://extension.psu.edu/euonymus-scale",
+      "region": "Northeast",
+      "notes": "Male scales (white) conspicuous. Gen 1 crawlers ~400 GDD. Gen 2 crawlers ~800 GDD.",
+      "enabled": true,
+      "order": 24
+    },
+    {
+      "id": "japanese_maple_scale",
+      "name": "Japanese Maple Scale",
+      "scientific_name": "Lopholeucaspis japonica",
+      "description": "Cryptic armored scale on maples and wide host range",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "dormant_oil": {
+          "min": 22,
+          "max": 148,
+          "label": "dormant oil window"
+        },
+        "moderate_gen1_scout": {
+          "min": 500,
+          "max": 815,
+          "label": "1st-gen early crawler scout"
+        },
+        "high_gen1": {
+          "min": 816,
+          "max": 1143,
+          "label": "1st-gen peak crawlers"
+        },
+        "moderate_gen1_tail": {
+          "min": 1144,
+          "max": 1600,
+          "label": "extended 1st-gen crawler tail"
+        },
+        "high_gen2": {
+          "min": 2508,
+          "max": 3022,
+          "label": "2nd-gen crawlers (coastal CT / Zone 7a)"
+        }
+      },
+      "data_source": "University of Maryland Extension",
+      "data_source_url": "https://extension.umd.edu/resource/japanese-maple-scale",
+      "region": "Mid-Atlantic / Northeast",
+      "notes": "UMass/Cornell/Gill: Dormant oil 22-148; 1st-gen peak 816-1143 (extended tail to 1600); 2nd-gen crawlers 2508-3022 GDD50.",
+      "enabled": true,
+      "order": 25
+    },
+    {
+      "id": "cottony_maple_scale",
+      "name": "Cottony Maple Scale",
+      "scientific_name": "Pulvinaria spp.",
+      "description": "Soft scale producing conspicuous cottony egg masses",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 92
+      },
+      "thresholds": {
+        "dormant_oil": {
+          "min": 10,
+          "max": 64,
+          "label": "dormant oil window"
+        },
+        "moderate_ovisacs": {
+          "min": 450,
+          "max": 801,
+          "label": "cottony ovisacs on TWIGS / early crawlers"
+        },
+        "high_crawlers": {
+          "min": 802,
+          "max": 1265,
+          "label": "peak crawlers migrating from twigs to leaves"
+        }
+      },
+      "data_source": "MSU Extension / Rutgers",
+      "data_source_url": "https://www.canr.msu.edu/news/cottony_maple_scale_and_cottony_maple_leaf_scale",
+      "region": "Northeast / Midwest",
+      "notes": "Pulvinaria innumerabilis: white popcorn-like ovisacs form on TWIGS; crawlers hatch 620-1265 GDD50 (peak 802-1265). Distinct from Cottony Maple Leaf Scale (P. acericola).",
+      "enabled": true,
+      "order": 26
+    },
+    {
+      "id": "tick",
+      "name": "Ticks (Black-legged & Dog)",
+      "scientific_name": "Ixodes / Dermacentor",
+      "description": "Vectors for Lyme disease and other pathogens",
+      "model_type": "environmental",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "historical_days": 1
+      },
+      "data_source": "CDC / TickEncounter",
+      "data_source_url": "https://web.uri.edu/tickencounter/",
+      "region": "Northeast",
+      "notes": "Active whenever temperatures are above freezing (>40\u00b0F) and ground is not snow-covered. Year-round risk.",
+      "enabled": true,
+      "order": 27
+    },
+    {
+      "id": "mosquito",
+      "name": "Mosquitoes",
+      "scientific_name": "Culex / Aedes spp.",
+      "description": "Nuisance pests and disease vectors",
+      "model_type": "environmental",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "environmental",
+      "data_requirements": {
+        "temperature": true,
+        "historical_days": 1
+      },
+      "data_source": "AMCA / Extension",
+      "data_source_url": "https://www.mosquito.org/",
+      "region": "Northeast",
+      "notes": "Activity begins consistently >50\u00b0F. Thrive in 70-90\u00b0F range. Standing water required for breeding.",
+      "enabled": true,
+      "order": 28
+    },
+    {
+      "id": "bagworm",
+      "name": "Bagworm",
+      "scientific_name": "Thyridopteryx ephemeraeformis",
+      "description": "Defoliating bag-building caterpillar on arborvitae, juniper, spruce, pine & deciduous trees",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 180
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 399
+        },
+        "moderate_early": {
+          "min": 400,
+          "max": 599
+        },
+        "high": {
+          "min": 600,
+          "max": 900
+        },
+        "moderate_late": {
+          "min": 901,
+          "max": 1150
+        },
+        "low_pupation": {
+          "min": 1151,
+          "max": 9999
+        }
+      },
+      "data_source": "OSU Phenology / UMass / CT Insect Guide / Rhainds et al. 2013",
+      "region": "Southern New England",
+      "notes": "Egg hatch watch 400-600 GDD50; peak vulnerable young larvae 600-900 GDD50 (optimal Btk/spinosad); >900 late-instar cutoff. Winter Tmin <= 0\u00b0F suppresses overwintering eggs.",
+      "enabled": true,
+      "order": 24
+    },
+    {
+      "id": "spongy_moth",
+      "name": "Spongy Moth (Gypsy Moth)",
+      "scientific_name": "Lymantria dispar",
+      "description": "Major oak/birch defoliator with Entomophaga maimaiga fungal suppression tracking",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 180
+      },
+      "thresholds": {
+        "low": {
+          "min": 0,
+          "max": 79
+        },
+        "moderate_hatch": {
+          "min": 80,
+          "max": 99
+        },
+        "high_early": {
+          "min": 100,
+          "max": 448
+        },
+        "high_defoliation": {
+          "min": 449,
+          "max": 900
+        },
+        "low_pupation": {
+          "min": 901,
+          "max": 9999
+        }
+      },
+      "data_source": "UMass / CT CAES (Weseloh & Andreadis) / Hajek et al.",
+      "region": "Southern New England",
+      "notes": "Egg hatch 80-100 GDD50; optimal Btk window 100-448 (1st-3rd instars); peak defoliation 450-900. May-Jun rain >7.9 in triggers Entomophaga maimaiga fungal epizootic.",
+      "enabled": true,
+      "order": 25
+    },
+    {
+      "id": "cottony_maple_leaf_scale",
+      "name": "Cottony Maple Leaf Scale",
+      "scientific_name": "Pulvinaria acericola",
+      "description": "Soft scale forming white cottony ovisacs on maple & dogwood leaf undersides",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "single_generation",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 180
+      },
+      "thresholds": {
+        "dormant_oil": {
+          "min": 10,
+          "max": 64
+        },
+        "moderate_ovisacs": {
+          "min": 450,
+          "max": 801
+        },
+        "high_crawlers": {
+          "min": 802,
+          "max": 1265
+        },
+        "moderate_late": {
+          "min": 1266,
+          "max": 1350
+        }
+      },
+      "data_source": "UMass / Cornell / CT CAES Scale Guide / OSU",
+      "region": "Southern New England",
+      "notes": "Females migrate to LEAF UNDERSIDES for cottony ovisacs (unlike P. innumerabilis on twigs). Crawlers 620-1265 GDD50 (peak 802-1265); conserve Hyperaspis lady beetles.",
+      "enabled": true,
+      "order": 26
+    },
+    {
+      "id": "spruce_spider_mite",
+      "name": "Spruce Spider Mite",
+      "scientific_name": "Oligonychus ununguis",
+      "description": "Cool-season conifer mite active in spring and reactivating in fall",
+      "model_type": "gdd",
+      "category": "insect",
+      "pest_type": "ornamental",
+      "life_cycle_type": "bi-modal",
+      "data_requirements": {
+        "temperature": true,
+        "gdd_base": 50,
+        "historical_days": 180
+      },
+      "thresholds": {
+        "high_spring1": {
+          "min": 7,
+          "max": 121
+        },
+        "high_spring2": {
+          "min": 192,
+          "max": 363
+        }
+      },
+      "data_source": "UMass Extension / Cornell Branching Out",
+      "region": "Southern New England",
+      "notes": "Cool-season mite: spring peaks 7-121 & 192-363 GDD50, aestivates in summer heat (>85\u00b0F), reactivates in fall when 5-day mean cools to 45-72\u00b0F.",
+      "enabled": true,
+      "order": 27
+    },
+    {
+      "id": "beech_leaf_disease",
+      "name": "Beech Leaf Disease (Nematode)",
+      "scientific_name": "Litylenchus crenatae ssp. mccannii",
+      "description": "Foliar nematode of American & European beech \u2014 treatment timing & bud-migration spread risk",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "rainfall": true,
+        "historical_days": 5
+      },
+      "data_source": "CT CAES (Cowles & Marra) / Bartlett Tree Research Labs",
+      "region": "Connecticut / Northeast",
+      "notes": "Apr-May symptom expression; May-Aug PolyPhosphite 30 soil drench (<5\" DBH); Jun-early Sep Arbotect 20-S macro-injection (mature trees); late Jul-Oct rain/LWD drives bud migration & Fluopyram foliar window.",
+      "enabled": true,
+      "order": 28
+    },
+    {
+      "id": "beech_bark_disease",
+      "name": "Beech Bark Disease Activity",
+      "scientific_name": "Cryptococcus fagisuga + Neonectria spp.",
+      "description": "Two-part beech scale crawler + Neonectria canker infection & drought-stress complex",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "rainfall": true,
+        "historical_days": 5
+      },
+      "data_source": "USDA FS FIDL #75 / UMass / CT CAES / Houston (1994)",
+      "region": "Connecticut / Northeast",
+      "notes": "Beech scale early crawlers Jun-Jul (620-1100 GDD50), peak crawlers Aug-Oct (soap/oil/bark-wash window); Neonectria ascospores disperse in cool-wet fall/spring (>40\u00b0F + rain); summer drought accelerates cankers.",
+      "enabled": true,
+      "order": 29
+    },
+    {
+      "id": "boxwood_blight",
+      "name": "Boxwood Blight",
+      "scientific_name": "Calonectria pseudonaviculata",
+      "description": "Wet degree-hour infection risk model for susceptible Buxus cultivars",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "rainfall": true,
+        "historical_days": 3
+      },
+      "data_source": "Coop / USPest.org / CT CAES",
+      "region": "Connecticut / Northeast",
+      "notes": "Accumulates wet degree-hours (46-85\u00b0F, peak 70-77\u00b0F) over >=5h continuous leaf wetness; resets after >=4 dry hours.",
+      "enabled": true,
+      "order": 30
+    },
+    {
+      "id": "powdery_mildew",
+      "name": "Powdery Mildew",
+      "scientific_name": "Erysiphales spp.",
+      "description": "Warm humid dry-leaf foliar disease of ornamentals (dogwood, lilac, crabapple, phlox)",
+      "model_type": "environmental",
+      "category": "disease",
+      "pest_type": "ornamental",
+      "data_requirements": {
+        "temperature": true,
+        "humidity": true,
+        "rainfall": true,
+        "historical_days": 2
+      },
+      "data_source": "UMass / Cornell Extension",
+      "region": "Southern New England",
+      "notes": "Favored by 65-82\u00b0F and RH >=70% WITHOUT heavy rainfall (heavy rain washes off spores).",
+      "enabled": true,
+      "order": 31
+    }
+  ]
+}

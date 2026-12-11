@@ -1,0 +1,744 @@
+[
+  {
+    "management_phase": "American plum borer",
+    "insect": "adult flight and egg laying",
+    "event": "245-440",
+    "gdd_threshold": "250,300,450",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "American plum borer",
+    "insect": "2nd generation",
+    "event": "1375-1500",
+    "gdd_threshold": "1350,1400,1500",
+    "gdd_start": 1350
+  },
+  {
+    "management_phase": "Arborvitae leafminer",
+    "insect": "larvae in mines; 1st generation",
+    "event": "245-360",
+    "gdd_threshold": "250,300,350",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "Arborvitae leafminer",
+    "insect": "2nd generation",
+    "event": "533-700",
+    "gdd_threshold": "500,600,700",
+    "gdd_start": 500
+  },
+  {
+    "management_phase": "Arborvitae leafminer",
+    "insect": "3rd generation",
+    "event": "1700-2100",
+    "gdd_threshold": "1700,1900,2000",
+    "gdd_start": 1700
+  },
+  {
+    "management_phase": "Balsam gall midge",
+    "insect": "adults laying eggs",
+    "event": "150-300",
+    "gdd_threshold": "150,200,300",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Balsam gall midge",
+    "insect": "galls apparent",
+    "event": "550-700",
+    "gdd_threshold": "550,650,700",
+    "gdd_start": 550
+  },
+  {
+    "management_phase": "Balsam twig aphid",
+    "insect": "egg hatch",
+    "event": "60-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Balsam twig aphid",
+    "insect": "stem mothers present (control target)",
+    "event": "100-140",
+    "gdd_threshold": "100,150",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Banded ash clearwing borer",
+    "insect": "adult emergence",
+    "event": "1800-2200",
+    "gdd_threshold": "1800,1900,2000",
+    "gdd_start": 1800
+  },
+  {
+    "management_phase": "Beech scale",
+    "insect": "eggs present",
+    "event": "800",
+    "gdd_threshold": "800",
+    "gdd_start": 800
+  },
+  {
+    "management_phase": "Beech scale",
+    "insect": "egg hatch; 1st crawlers",
+    "event": "1250",
+    "gdd_threshold": "1250",
+    "gdd_start": 1250
+  },
+  {
+    "management_phase": "Birch leafminer",
+    "insect": "1st adult emergence",
+    "event": "175-215",
+    "gdd_threshold": "150,200",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Birch leafminer",
+    "insect": "Adults laying eggs",
+    "event": "275-375",
+    "gdd_threshold": "250,300,350",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "Birch leafminer",
+    "insect": "larvae and pupae",
+    "event": "375-500",
+    "gdd_threshold": "350,400,500",
+    "gdd_start": 350
+  },
+  {
+    "management_phase": "Birch leafminer",
+    "insect": "adults and egg laying; 2nd generation",
+    "event": "600-700",
+    "gdd_threshold": "600,700",
+    "gdd_start": 600
+  },
+  {
+    "management_phase": "Black pineleaf scale",
+    "insect": "egg hatch",
+    "event": "1068",
+    "gdd_threshold": "1050",
+    "gdd_start": 1050
+  },
+  {
+    "management_phase": "Bronze birch borer",
+    "insect": "adults; eggs; new grubs",
+    "event": "400-600",
+    "gdd_threshold": "400,500,600",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Cankerworm",
+    "insect": "young caterpillars",
+    "event": "100-200",
+    "gdd_threshold": "100,200",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "1st adults active - Spruce (control target)",
+    "event": "25-120",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "1st galls visible - Spruce",
+    "event": "200-310",
+    "gdd_threshold": "200,250,300",
+    "gdd_start": 200
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "1st adults active - Douglas fir",
+    "event": "90-180",
+    "gdd_threshold": "100,150",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "1st nymphs - Douglas fir (control target)",
+    "event": "90-150",
+    "gdd_threshold": "100,150",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "2nd nymphs - Douglas fir (control target)",
+    "event": "600-1000",
+    "gdd_threshold": "600,800,1000",
+    "gdd_start": 600
+  },
+  {
+    "management_phase": "Cooley spruce gall adelgid",
+    "insect": "2nd adults active (control target)",
+    "event": "1500-1600",
+    "gdd_threshold": "1500,1550,1600",
+    "gdd_start": 1500
+  },
+  {
+    "management_phase": "Cottony maple scale",
+    "insect": "adults & yellow crawlers on leaf veins",
+    "event": "802-1200",
+    "gdd_threshold": "800,950,1200",
+    "gdd_start": 800
+  },
+  {
+    "management_phase": "Dogwood borer",
+    "insect": "adults, eggs, caterpillars",
+    "event": "350-850",
+    "gdd_threshold": "350,550,850",
+    "gdd_start": 350
+  },
+  {
+    "management_phase": "Eastern pine shoot borer",
+    "insect": "1st adults active",
+    "event": "75-200",
+    "gdd_threshold": "50,100,200",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Eastern spruce gall adelgid",
+    "insect": "1st adults active (control target)",
+    "event": "25-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Eastern spruce gall adelgid",
+    "insect": "egg hatch, galls begin forming",
+    "event": "250-310",
+    "gdd_threshold": "250,300",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "Eastern spruce gall adelgid",
+    "insect": "2nd adults active (control target)",
+    "event": "1500-1600",
+    "gdd_threshold": "1500,1550,1600",
+    "gdd_start": 1500
+  },
+  {
+    "management_phase": "Eastern tent caterpillar",
+    "insect": "egg hatch",
+    "event": "45-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Eastern tent caterpillar",
+    "insect": "tents apparent",
+    "event": "150",
+    "gdd_threshold": "150",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Eastern tent caterpillar",
+    "insect": "pupation",
+    "event": "450",
+    "gdd_threshold": "450",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Elm leaf beetle",
+    "insect": "1st generation",
+    "event": "400-600",
+    "gdd_threshold": "400,500,600",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Elm leaf beetle",
+    "insect": "2nd generation",
+    "event": "1300",
+    "gdd_threshold": "1300",
+    "gdd_start": 1300
+  },
+  {
+    "management_phase": "Elm leafminer",
+    "insect": "adult emergence",
+    "event": "215-240",
+    "gdd_threshold": "200,250",
+    "gdd_start": 200
+  },
+  {
+    "management_phase": "Elm leafminer",
+    "insect": "1st generation larvae",
+    "event": "365-530",
+    "gdd_threshold": "350,450,550",
+    "gdd_start": 350
+  },
+  {
+    "management_phase": "Emerald ash borer",
+    "insect": "1st adult emergence",
+    "event": "400-500",
+    "gdd_threshold": "400,500",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Emerald ash borer",
+    "insect": "peak adult activity",
+    "event": "1000-1200",
+    "gdd_threshold": "1000,1100,1200",
+    "gdd_start": 1000
+  },
+  {
+    "management_phase": "Euonymus scale",
+    "insect": "egg hatch - 1st generation",
+    "event": "400-575",
+    "gdd_threshold": "400,500,550",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Euonymus scale",
+    "insect": "egg hatch - 2nd generation",
+    "event": "1900-1050",
+    "gdd_threshold": "*",
+    "gdd_start": 99999
+  },
+  {
+    "management_phase": "European pine sawfly",
+    "insect": "1st larvae",
+    "event": "100-195",
+    "gdd_threshold": "100,150,200",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "European pine shoot moth",
+    "insect": "1st larvae",
+    "event": "50-220",
+    "gdd_threshold": "50,100,200",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "European pine shoot moth",
+    "insect": "egg hatch",
+    "event": "900-1000",
+    "gdd_threshold": "900,950,1000",
+    "gdd_start": 900
+  },
+  {
+    "management_phase": "European pine shoot moth",
+    "insect": "adults active",
+    "event": "700-800",
+    "gdd_threshold": "700,750,800",
+    "gdd_start": 700
+  },
+  {
+    "management_phase": "Fall webworm",
+    "insect": "egg hatch",
+    "event": "850-900",
+    "gdd_threshold": "850,900",
+    "gdd_start": 850
+  },
+  {
+    "management_phase": "Fall webworm",
+    "insect": "caterpillars feeding",
+    "event": "1200-1800",
+    "gdd_threshold": "1200,1500,1800",
+    "gdd_start": 1200
+  },
+  {
+    "management_phase": "Fall webworm",
+    "insect": "tents become apparent",
+    "event": "1850-2050",
+    "gdd_threshold": "1850,1900,2000",
+    "gdd_start": 1850
+  },
+  {
+    "management_phase": "Fletcher scale",
+    "insect": "egg hatch",
+    "event": "850-900",
+    "gdd_threshold": "850,900",
+    "gdd_start": 850
+  },
+  {
+    "management_phase": "Forest tent caterpillar",
+    "insect": "egg hatch",
+    "event": "125-250",
+    "gdd_threshold": "100,150,250",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Forest tent caterpillar",
+    "insect": "pupation",
+    "event": "450",
+    "gdd_threshold": "450",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Forest tent caterpillar",
+    "insect": "tachinid parasitic flies abundant",
+    "event": "450-550",
+    "gdd_threshold": "450,500,550",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Forest tent caterpillar",
+    "insect": "sarcophagid parasitic flies abundant (\"government fly\" or \"friendly fly\")",
+    "event": "750-850",
+    "gdd_threshold": "750,800,850",
+    "gdd_start": 750
+  },
+  {
+    "management_phase": "Golden oak scale",
+    "insect": "Egg hatch",
+    "event": "680-700",
+    "gdd_threshold": "650,700",
+    "gdd_start": 650
+  },
+  {
+    "management_phase": "Greater peach tree borer",
+    "insect": "adult emergence",
+    "event": "575-710",
+    "gdd_threshold": "550,650,700",
+    "gdd_start": 550
+  },
+  {
+    "management_phase": "Gypsy moth",
+    "insect": "egg hatch, 1st larvae",
+    "event": "145-200",
+    "gdd_threshold": "150,200",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Gypsy moth",
+    "insect": "young caterpillars",
+    "event": "450",
+    "gdd_threshold": "450",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Gypsy moth",
+    "insect": "pupation",
+    "event": "900-1200",
+    "gdd_threshold": "900,1000,1200",
+    "gdd_start": 900
+  },
+  {
+    "management_phase": "Honeylocust spider mite",
+    "insect": "egg hatch",
+    "event": "220-250",
+    "gdd_threshold": "200,250",
+    "gdd_start": 200
+  },
+  {
+    "management_phase": "Honeylocust plant bug",
+    "insect": "egg hatch",
+    "event": "220-250",
+    "gdd_threshold": "200,250",
+    "gdd_start": 200
+  },
+  {
+    "management_phase": "Introduced pine sawfly",
+    "insect": "1st larvae",
+    "event": "400-600",
+    "gdd_threshold": "400,500,600",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Imported willow leaf beetle",
+    "insect": "Adults active",
+    "event": "120-275",
+    "gdd_threshold": "150,250,300",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Jack pine budworm",
+    "insect": "young larvae feeding",
+    "event": "300-350",
+    "gdd_threshold": "300,350",
+    "gdd_start": 300
+  },
+  {
+    "management_phase": "Jack pine budworm",
+    "insect": "large larvae feeding - defoliation apparent",
+    "event": "650-700",
+    "gdd_threshold": "650,700",
+    "gdd_start": 650
+  },
+  {
+    "management_phase": "Jack pine sawfly",
+    "insect": "eggs; young larvae",
+    "event": "100-200",
+    "gdd_threshold": "100,150,200",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Jack pine sawfly",
+    "insect": "larger larvae consuming needles",
+    "event": "275-500",
+    "gdd_threshold": "250,350,500",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "Japanese beetle",
+    "insect": "adults emerge and feed",
+    "event": "950-2150",
+    "gdd_threshold": "950,1500,2000",
+    "gdd_start": 950
+  },
+  {
+    "management_phase": "Juniper scale",
+    "insect": "egg hatch",
+    "event": "550-700",
+    "gdd_threshold": "550,600,700",
+    "gdd_start": 550
+  },
+  {
+    "management_phase": "Larch casebearer",
+    "insect": "egg hatch",
+    "event": "120-150",
+    "gdd_threshold": "100,150",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Large aspen tortrix",
+    "insect": "pupation",
+    "event": "600-700",
+    "gdd_threshold": "600,700",
+    "gdd_start": 600
+  },
+  {
+    "management_phase": "Lesser peach tree borer",
+    "insect": "adult flight",
+    "event": "350-375",
+    "gdd_threshold": "300,350,400",
+    "gdd_start": 300
+  },
+  {
+    "management_phase": "Lilac borer",
+    "insect": "adult flight",
+    "event": "325-350",
+    "gdd_threshold": "300,350",
+    "gdd_start": 300
+  },
+  {
+    "management_phase": "Magnolia scale",
+    "insect": "egg hatch",
+    "event": "1925-1950",
+    "gdd_threshold": "1900,2000",
+    "gdd_start": 1900
+  },
+  {
+    "management_phase": "Mimosa webworm",
+    "insect": "egg hatch - 1st generation",
+    "event": "850-900",
+    "gdd_threshold": "850,900",
+    "gdd_start": 850
+  },
+  {
+    "management_phase": "Northern pine weevil",
+    "insect": "1st adults active",
+    "event": "25-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Northern pine weevil",
+    "insect": "2nd adults active",
+    "event": "1200-1400",
+    "gdd_threshold": "1200,1300,1400",
+    "gdd_start": 1200
+  },
+  {
+    "management_phase": "Oystershell scale",
+    "insect": "egg hatch",
+    "event": "350-500",
+    "gdd_threshold": "350,400,500",
+    "gdd_start": 350
+  },
+  {
+    "management_phase": "Pales weevil",
+    "insect": "1st adults active",
+    "event": "25-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Pales weevil",
+    "insect": "2nd adults active",
+    "event": "1200-1400",
+    "gdd_threshold": "1200,1300,1400",
+    "gdd_start": 1200
+  },
+  {
+    "management_phase": "Pine chafer (Anomela beetle)",
+    "insect": "1st adults active",
+    "event": "450-600",
+    "gdd_threshold": "450,500,600",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Pine engraver (Ips bark beetle)",
+    "insect": "1st adults active",
+    "event": "100-150",
+    "gdd_threshold": "100,150",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Pine needle midge",
+    "insect": "1st adults active",
+    "event": "400-500",
+    "gdd_threshold": "400,450,500",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Pine needle scale",
+    "insect": "1st generation egg hatch",
+    "event": "250-400",
+    "gdd_threshold": "250,300,400",
+    "gdd_start": 250
+  },
+  {
+    "management_phase": "Pine needle scale",
+    "insect": "1st generation - hyaline stage (control target)",
+    "event": "400-500",
+    "gdd_threshold": "400,500",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Pine needle scale",
+    "insect": "2nd generation egg hatch",
+    "event": "1250-1350",
+    "gdd_threshold": "1250,1300,1350",
+    "gdd_start": 1250
+  },
+  {
+    "management_phase": "Pine needle scale",
+    "insect": "2nd generation - hyaline stage (control target)",
+    "event": "1500",
+    "gdd_threshold": "1500",
+    "gdd_start": 1500
+  },
+  {
+    "management_phase": "Pine root collar weevil",
+    "insect": "1st adults active",
+    "event": "300-350",
+    "gdd_threshold": "300,350",
+    "gdd_start": 300
+  },
+  {
+    "management_phase": "Pine root collar weevil",
+    "insect": "2nd adults active",
+    "event": "1200-1400",
+    "gdd_threshold": "1200,1300,1400",
+    "gdd_start": 1200
+  },
+  {
+    "management_phase": "Pine shoot beetle",
+    "insect": "new adults emerge; begin shoot-feeding",
+    "event": "500-550",
+    "gdd_threshold": "500,550",
+    "gdd_start": 500
+  },
+  {
+    "management_phase": "Pine shoot beetle",
+    "insect": "optimal control window",
+    "event": "450-500",
+    "gdd_threshold": "450,500",
+    "gdd_start": 450
+  },
+  {
+    "management_phase": "Pine tortoise scale",
+    "insect": "egg hatch begins; 1st crawlers",
+    "event": "400-500",
+    "gdd_threshold": "400,450,500",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Pine tortoise scale",
+    "insect": "egg hatch ends; last of the crawlers",
+    "event": "1000-1200",
+    "gdd_threshold": "1000,1100,1200",
+    "gdd_start": 1000
+  },
+  {
+    "management_phase": "Pine tube moth",
+    "insect": "adults; egg laying; caterpillars",
+    "event": "90-250",
+    "gdd_threshold": "100,200,250",
+    "gdd_start": 100
+  },
+  {
+    "management_phase": "Red-headed pine sawfly",
+    "insect": "1st larvae",
+    "event": "400-600",
+    "gdd_threshold": "400,500,600",
+    "gdd_start": 400
+  },
+  {
+    "management_phase": "Spruce budscale",
+    "insect": "egg hatch, 1st crawlers",
+    "event": "700-1150",
+    "gdd_threshold": "700,900,1150",
+    "gdd_start": 700
+  },
+  {
+    "management_phase": "Spruce budworm",
+    "insect": "1st larvae",
+    "event": "200-300",
+    "gdd_threshold": "200,250,300",
+    "gdd_start": 200
+  },
+  {
+    "management_phase": "Spruce needleminer",
+    "insect": "1st larvae",
+    "event": "150-200",
+    "gdd_threshold": "150,200",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Spruce spider mite",
+    "insect": "1st egg hatch",
+    "event": "150-175",
+    "gdd_threshold": "150,200",
+    "gdd_start": 150
+  },
+  {
+    "management_phase": "Striped pine scale",
+    "insect": "egg hatch",
+    "event": "750-800",
+    "gdd_threshold": "750,800",
+    "gdd_start": 750
+  },
+  {
+    "management_phase": "Turpentine beetle",
+    "insect": "parent beetles colonizing brood material",
+    "event": "300-350",
+    "gdd_threshold": "300,350",
+    "gdd_start": 300
+  },
+  {
+    "management_phase": "Walnut caterpillar",
+    "insect": "egg hatch; caterpillars",
+    "event": "1600-1700",
+    "gdd_threshold": "1600,1650,1700",
+    "gdd_start": 1600
+  },
+  {
+    "management_phase": "White pine weevil",
+    "insect": "1st adults active",
+    "event": "25-220",
+    "gdd_threshold": "50,100,200",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "White pine weevil",
+    "insect": "2nd adults active",
+    "event": "1200-1400",
+    "gdd_threshold": "1200,1300,1400",
+    "gdd_start": 1200
+  },
+  {
+    "management_phase": "Zimmerman pine moth",
+    "insect": "1st larvae",
+    "event": "25-100",
+    "gdd_threshold": "50,100",
+    "gdd_start": 50
+  },
+  {
+    "management_phase": "Zimmerman pine moth",
+    "insect": "adult flight",
+    "event": "1700",
+    "gdd_threshold": "1700",
+    "gdd_start": 1700
+  }
+]
