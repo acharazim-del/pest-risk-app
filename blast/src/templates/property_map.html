@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.L.A.S.T. Property Pin Map &amp; CT LiDAR</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar h1 { font-size: 1.1rem; color: #93c5fd; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #334155;
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; }
+    .btn-success { background: #15803d; border: none; }
+    .btn-danger { background: #b91c1c; border: none; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      flex: 1;
+      min-height: calc(100vh - 58px);
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      #map-wrap { height: 52vh; min-height: 320px; }
+    }
+    #map-wrap { position: relative; min-height: 460px; }
+    #map { width: 100%; height: 100%; }
+
+    .map-toolbar {
+      position: absolute;
+      top: 10px;
+      left: 52px;
+      z-index: 500;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: calc(100% - 110px);
+    }
+    .map-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.88);
+      color: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .panel {
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 58px);
+      background: #111827;
+      border-left: 1px solid rgba(255,255,255,0.08);
+    }
+    @media (max-width: 900px) {
+      .panel { max-height: none; border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 0.98rem; color: #93c5fd; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.88rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #334155;
+      color: #e2e8f0;
+      margin: 2px 4px 2px 0;
+    }
+    .pill-Critical, .pill-High { background: #991b1b; color: #fee2e2; }
+    .pill-Moderate { background: #92400e; color: #fef3c7; }
+    .pill-Low { background: #166534; color: #dcfce7; }
+
+    .pin-list-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pin-list-item.active { border-color: #6366f1; background: #1e1b4b; }
+    .muted { color: #94a3b8; font-size: 0.8rem; }
+    .lidar-box {
+      background: rgba(59, 130, 246, 0.1);
+      border-left: 3px solid #3b82f6;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .photo-tile {
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.74rem;
+    }
+    .photo-tile img { width: 100%; height: 90px; object-fit: cover; display: block; }
+    .photo-tile .meta { padding: 5px; }
+    .list-clean { list-style: none; padding-left: 0; }
+    .list-clean li {
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      background: #0f172a;
+      border-left: 3px solid #475569;
+      border-radius: 4px;
+      font-size: 0.81rem;
+    }
+    .status-msg { font-size: 0.82rem; color: #93c5fd; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>🗺️ B.L.A.S.T. Property Pin Map + CT 2023 LiDAR</h1>
+    <div class="nav-btns">
+      <button class="btn" onclick="location.href='/'">🌳 Tree Wizard</button>
+      <button class="btn" onclick="location.href='/pest-dashboard'">🐛 Pest Dashboard</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div id="map-wrap">
+      <div class="map-toolbar">
+        <button class="btn btn-sm btn-primary" onclick="locateUser()">📍 My GPS</button>
+        <button class="btn btn-sm" onclick="jumpTo(41.575, -72.449, 18)">East Hampton</button>
+        <button class="btn btn-sm" onclick="jumpTo(41.380, -72.900, 18)">Hamden</button>
+        <button class="btn btn-sm" onclick="jumpTo(41.351, -72.388, 18)">Essex</button>
+      </div>
+      <div id="map"></div>
+      <div class="map-hint">Tap anywhere on the 3-inch 2023 ortho to drop a pin &amp; sample live CT LiDAR.</div>
+    </div>
+
+    <div class="panel">
+      <!-- Saved Pins List -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="margin:0;">Saved Property Pins (<span id="pin-count">0</span>)</h2>
+          <button class="btn btn-sm" onclick="startNewPin()">+ New Pin</button>
+        </div>
+        <div id="pins-list"><div class="muted">Tap the map to place your first tree or site pin.</div></div>
+      </div>
+
+      <!-- Pin Editor & Live LiDAR -->
+      <div class="card" id="editor-card">
+        <h2 id="editor-title">New Tree / Site Pin</h2>
+        <div id="lidar-status" class="lidar-box">
+          Tap the map to auto-sample CT ECO 2023 LiDAR (ground elev, canopy height, neighbor competition, TPI slope, and sun exposure).
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Pin Label</label>
+            <input type="text" id="p-label" placeholder="e.g., Front Yard Sugar Maple" />
+          </div>
+          <div class="field">
+            <label>Species</label>
+            <input type="text" id="p-species" value="White Oak" placeholder="e.g., Sugar Maple" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>Latitude</label><input type="number" step="0.000001" id="p-lat" value="41.575000" /></div>
+          <div class="field"><label>Longitude</label><input type="number" step="0.000001" id="p-lon" value="-72.449000" /></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>DBH (in)</label><input type="number" step="0.5" id="p-dbh" value="18" /></div>
+          <div class="field"><label>Height (ft) <span class="muted">(LiDAR auto)</span></label><input type="number" step="1" id="p-height" value="45" /></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>Canopy Spread (ft)</label><input type="number" step="1" id="p-spread" value="35" /></div>
+          <div class="field">
+            <label>Condition (1-5)</label>
+            <select id="p-condition">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Good</option>
+              <option value="3" selected>3 - Fair</option>
+              <option value="2">2 - Poor</option>
+              <option value="1">1 - Dead/Dying</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Sun Exposure</label>
+            <select id="p-sun">
+              <option value="unknown">Auto / Unknown</option>
+              <option value="full_sun">Full Sun (6.5+ h)</option>
+              <option value="part_shade">Part Shade (3.5-6.5 h)</option>
+              <option value="deep_shade">Deep Shade (&lt;3.5 h)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Canopy Competition</label>
+            <select id="p-canopy">
+              <option value="unknown">Auto / Unknown</option>
+              <option value="open_grown">Open-Grown</option>
+              <option value="dominant">Dominant</option>
+              <option value="codominant">Codominant</option>
+              <option value="suppressed">Suppressed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Topography (LiDAR TPI)</label>
+            <select id="p-topo">
+              <option value="unknown">Auto / Unknown</option>
+              <option value="ridge">Ridge / Upper Slope</option>
+              <option value="slope">Mid-Slope</option>
+              <option value="flat">Flat</option>
+              <option value="depression">Depression / Toe-Slope</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Root Disturbance (0-3)</label>
+            <select id="p-roots">
+              <option value="0">0 - None</option>
+              <option value="1">1 - Mild</option>
+              <option value="2">2 - Moderate</option>
+              <option value="3">3 - Severe</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Roadway Proximity (0-3)</label>
+            <select id="p-roadway">
+              <option value="0">0 - None</option>
+              <option value="1">1 - Mild</option>
+              <option value="2">2 - Moderate</option>
+              <option value="3">3 - High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Structure Proximity (0-3)</label>
+            <select id="p-structure">
+              <option value="0">0 - None</option>
+              <option value="1">1 - Mild</option>
+              <option value="2">2 - Moderate</option>
+              <option value="3">3 - High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Post-2023 LiDAR Change (Delta Override)</label>
+          <select id="p-delta-type">
+            <option value="none">No change since 2023 LiDAR</option>
+            <option value="removed_tree">Tree / Canopy Removed since 2023</option>
+            <option value="added_tree">New Tree / Shrub Planted since 2023</option>
+            <option value="grade_fill">Grade Fill Added over Root Zone (suffocation risk!)</option>
+            <option value="grade_cut">Grade Cut / Excavation near CRZ</option>
+            <option value="crown_pruned">Crown Raised / Thinned since 2023</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Delta / Field Notes</label>
+          <textarea id="p-delta-notes" rows="2" placeholder="e.g., 18 in fill added 2024; neighboring oak removed"></textarea>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="savePin()">💾 Save Pin</button>
+          <button class="btn" onclick="resampleCurrentLidar()">🛰️ Sample CT LiDAR</button>
+          <button class="btn btn-success" id="btn-assess" onclick="assessSelectedPin()" style="display:none;">⚡ Run Root &amp; Pest Risk</button>
+          <button class="btn btn-danger" id="btn-delete" onclick="deleteSelectedPin()" style="display:none;">🗑️ Delete</button>
+        </div>
+        <div id="save-status" class="status-msg"></div>
+      </div>
+
+      <!-- Field Photos & Sky-View Ground-Truth -->
+      <div class="card" id="photos-card" style="display:none;">
+        <h2>📷 Field Photos &amp; Upward Sky-View</h2>
+        <p class="muted" style="margin-bottom:8px;">
+          Upload a trunk-flare, canopy, grade-change, or <strong>Upward Sky-View</strong> photo (point phone straight up, top north) to verify canopy changes against 2023 LiDAR.
+        </p>
+        <div class="grid-2">
+          <div class="field">
+            <label>Photo Type</label>
+            <select id="photo-type">
+              <option value="sky_view">Upward Sky-View (compare vs 2023 LiDAR)</option>
+              <option value="trunk_flare">Trunk Flare / Root Collar</option>
+              <option value="canopy">Canopy / Dieback</option>
+              <option value="site_grade">Site / Grade Change</option>
+              <option value="pest_symptom">Pest / Disease Symptom</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Caption</label>
+            <input type="text" id="photo-caption" placeholder="Optional note" />
+          </div>
+        </div>
+        <div class="field">
+          <input type="file" id="photo-file" accept="image/*" capture="environment" />
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="uploadPhoto()">⬆️ Upload Photo</button>
+        <div id="sky-comparison-box" class="lidar-box" style="display:none; margin-top:10px;"></div>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+
+      <!-- Assessment Output -->
+      <div class="card" id="assessment-card" style="display:none;">
+        <h2>📊 Pin Risk &amp; 5-Year Root Reserve</h2>
+        <div id="assessment-header" style="margin-bottom:8px;"></div>
+        <div id="assessment-soil" class="muted" style="margin-bottom:10px;"></div>
+        <h3 style="font-size:0.86rem; color:#93c5fd; margin:8px 0 4px;">5-Year Drought &amp; Saturation History</h3>
+        <ul id="assessment-events" class="list-clean"></ul>
+        <h3 style="font-size:0.86rem; color:#93c5fd; margin:8px 0 4px;">Risk Factors &amp; Recommendations</h3>
+        <ul id="assessment-factors" class="list-clean"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    let map;
+    let draftMarker = null;
+    let savedMarkers = {};
+    let pinsCache = [];
+    let selectedPinId = null;
+    let currentLidarProfile = null;
+
+    function initMap() {
+      map = L.map('map', { maxZoom: 21 }).setView([41.575, -72.449], 18);
+
+      const ctOrtho2023 = L.tileLayer(
+        'https://cteco.uconn.edu/ctraster/rest/services/images/Ortho_2023_tiled/ImageServer/tile/{z}/{y}/{x}',
+        { attribution: 'CT ECO 2023 3-inch Ortho', maxNativeZoom: 20, maxZoom: 21 }
+      );
+      const esriSat = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Esri World Imagery', maxNativeZoom: 19, maxZoom: 21 }
+      );
+      const osm = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { attribution: 'OpenStreetMap', maxZoom: 20 }
+      );
+
+      ctOrtho2023.addTo(map);
+      L.control.layers({
+        'CT ECO 2023 Ortho (3-inch)': ctOrtho2023,
+        'Esri Satellite (Leaf-On)': esriSat,
+        'OpenStreetMap': osm
+      }).addTo(map);
+
+      map.on('click', (e) => {
+        const lat = Number(e.latlng.lat.toFixed(6));
+        const lon = Number(e.latlng.lng.toFixed(6));
+        document.getElementById('p-lat').value = lat;
+        document.getElementById('p-lon').value = lon;
+        if (!selectedPinId) {
+          if (draftMarker) map.removeLayer(draftMarker);
+          draftMarker = L.circleMarker([lat, lon], {
+            radius: 9, color: '#38bdf8', fillColor: '#0284c7', fillOpacity: 0.75, weight: 2
+          }).addTo(map);
+        }
+        sampleLidar(lat, lon);
+      });
+    }
+
+    function jumpTo(lat, lon, zoom) {
+      map.setView([lat, lon], zoom || 18);
+    }
+
+    function locateUser() {
+      if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lon = Number(pos.coords.longitude.toFixed(6));
+          map.setView([lat, lon], 19);
+          document.getElementById('p-lat').value = lat;
+          document.getElementById('p-lon').value = lon;
+          sampleLidar(lat, lon);
+        },
+        () => alert('Could not get GPS location.')
+      );
+    }
+
+    async function sampleLidar(lat, lon) {
+      const box = document.getElementById('lidar-status');
+      box.textContent = `Sampling CT ECO 2023 LiDAR at ${lat.toFixed(5)}, ${lon.toFixed(5)}...`;
+      try {
+        const r = await fetch(`/api/lidar/sample?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
+        const d = await r.json();
+        if (!d.available) {
+          currentLidarProfile = null;
+          box.textContent = d.reason || 'LiDAR data unavailable at this coordinate.';
+          return;
+        }
+        currentLidarProfile = d;
+        if (d.tree_height_ft >= 8) {
+          document.getElementById('p-height').value = Math.round(d.tree_height_ft);
+        }
+        document.getElementById('p-sun').value = d.sun_exposure || 'unknown';
+        document.getElementById('p-canopy').value = d.canopy_position || 'unknown';
+        document.getElementById('p-topo').value = d.topo_position || 'unknown';
+        box.textContent =
+          `CT 2023 LiDAR: Ground ${d.ground_elev_ft} ft | Canopy H=${d.tree_height_ft} ft ` +
+          `(Neighbors max ${d.neighbor_max_ft} ft → ${d.canopy_position}) | ` +
+          `TPI=${d.tpi_m}m (${d.topo_position}) | Est Sun=${d.sun_hours_season_est}h/day ` +
+          `(Open Sky ~${d.open_sky_pct_est}%, leaf-off 2023 snapshot).`;
+      } catch (err) {
+        box.textContent = 'LiDAR lookup failed — manual dropdowns still work.';
+      }
+    }
+
+    function resampleCurrentLidar() {
+      const lat = parseFloat(document.getElementById('p-lat').value);
+      const lon = parseFloat(document.getElementById('p-lon').value);
+      if (!isNaN(lat) && !isNaN(lon)) sampleLidar(lat, lon);
+    }
+
+    function startNewPin() {
+      selectedPinId = null;
+      currentLidarProfile = null;
+      document.getElementById('editor-title').textContent = 'New Tree / Site Pin';
+      document.getElementById('p-label').value = '';
+      document.getElementById('p-delta-type').value = 'none';
+      document.getElementById('p-delta-notes').value = '';
+      document.getElementById('btn-assess').style.display = 'none';
+      document.getElementById('btn-delete').style.display = 'none';
+      document.getElementById('photos-card').style.display = 'none';
+      document.getElementById('assessment-card').style.display = 'none';
+      document.getElementById('save-status').textContent = '';
+      renderPinList();
+    }
+
+    async function loadPins() {
+      const r = await fetch('/api/pins');
+      const data = await r.json();
+      pinsCache = data.pins || [];
+      document.getElementById('pin-count').textContent = pinsCache.length;
+      renderMapMarkers();
+      renderPinList();
+    }
+
+    function renderMapMarkers() {
+      Object.values(savedMarkers).forEach(m => map.removeLayer(m));
+      savedMarkers = {};
+      pinsCache.forEach(pin => {
+        const lvl = pin.last_assessment?.assessment?.risk_level || '';
+        const color = lvl === 'Critical' ? '#ef4444'
+                    : lvl === 'High' ? '#f97316'
+                    : lvl === 'Moderate' ? '#eab308'
+                    : lvl === 'Low' ? '#22c55e'
+                    : '#a855f7';
+        const marker = L.circleMarker([pin.lat, pin.lon], {
+          radius: 9, color: '#ffffff', fillColor: color, fillOpacity: 0.9, weight: 2
+        }).addTo(map);
+        marker.bindTooltip(`${pin.label} (${pin.species})`);
+        marker.on('click', () => selectPin(pin.id));
+        savedMarkers[pin.id] = marker;
+      });
+    }
+
+    function renderPinList() {
+      const container = document.getElementById('pins-list');
+      container.innerHTML = '';
+      if (!pinsCache.length) {
+        const div = document.createElement('div');
+        div.className = 'muted';
+        div.textContent = 'No pins saved yet. Tap the map and click Save Pin.';
+        container.appendChild(div);
+        return;
+      }
+      pinsCache.forEach(pin => {
+        const row = document.createElement('div');
+        row.className = 'pin-list-item' + (pin.id === selectedPinId ? ' active' : '');
+        row.onclick = () => selectPin(pin.id);
+
+        const left = document.createElement('div');
+        const title = document.createElement('div');
+        title.style.fontWeight = '600';
+        title.style.fontSize = '0.88rem';
+        title.textContent = pin.label;
+        const sub = document.createElement('div');
+        sub.className = 'muted';
+        sub.textContent = `${pin.species} • ${pin.dbh}" DBH` + (pin.delta_type !== 'none' ? ` • Δ ${pin.delta_type}` : '');
+        left.appendChild(title);
+        left.appendChild(sub);
+
+        const right = document.createElement('div');
+        const lvl = pin.last_assessment?.assessment?.risk_level;
+        const badge = document.createElement('span');
+        badge.className = 'pill ' + (lvl ? `pill-${lvl}` : '');
+        badge.textContent = lvl ? `${lvl} (${pin.last_assessment.assessment.root_reserve_pct}% res)` : 'Unassessed';
+        right.appendChild(badge);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        container.appendChild(row);
+      });
+    }
+
+    function selectPin(pinId) {
+      const pin = pinsCache.find(p => p.id === pinId);
+      if (!pin) return;
+      selectedPinId = pin.id;
+      currentLidarProfile = pin.lidar_profile || null;
+      if (draftMarker) { map.removeLayer(draftMarker); draftMarker = null; }
+
+      map.setView([pin.lat, pin.lon], Math.max(map.getZoom(), 18));
+      document.getElementById('editor-title').textContent = `Editing Pin #${pin.id}: ${pin.label}`;
+      document.getElementById('p-label').value = pin.label;
+      document.getElementById('p-species').value = pin.species;
+      document.getElementById('p-lat').value = pin.lat;
+      document.getElementById('p-lon').value = pin.lon;
+      document.getElementById('p-dbh').value = pin.dbh;
+      document.getElementById('p-height').value = pin.height;
+      document.getElementById('p-spread').value = pin.spread;
+      document.getElementById('p-condition').value = pin.condition;
+      document.getElementById('p-sun').value = pin.sun_exposure || 'unknown';
+      document.getElementById('p-canopy').value = pin.canopy_position || 'unknown';
+      document.getElementById('p-topo').value = pin.topo_position || 'unknown';
+      document.getElementById('p-roots').value = pin.roots;
+      document.getElementById('p-roadway').value = pin.roadway;
+      document.getElementById('p-structure').value = pin.structure;
+      document.getElementById('p-delta-type').value = pin.delta_type || 'none';
+      document.getElementById('p-delta-notes').value = pin.delta_notes || '';
+
+      const lbox = document.getElementById('lidar-status');
+      if (currentLidarProfile && currentLidarProfile.available) {
+        const d = currentLidarProfile;
+        lbox.textContent =
+          `Saved CT 2023 LiDAR: Ground ${d.ground_elev_ft} ft | Canopy H=${d.tree_height_ft} ft ` +
+          `(Neighbors ${d.neighbor_max_ft} ft → ${d.canopy_position}) | TPI=${d.tpi_m}m | ` +
+          `Est Sun=${d.sun_hours_season_est}h/day (Open Sky ~${d.open_sky_pct_est}%).`;
+      } else {
+        lbox.textContent = 'Click "Sample CT LiDAR" to pull live 2023 elevation & canopy height for this pin.';
+      }
+
+      document.getElementById('btn-assess').style.display = 'inline-block';
+      document.getElementById('btn-delete').style.display = 'inline-block';
+      document.getElementById('photos-card').style.display = 'block';
+      document.getElementById('sky-comparison-box').style.display = 'none';
+
+      renderPhotos(pin.photos || []);
+      if (pin.last_assessment) {
+        renderAssessment(pin.last_assessment);
+      } else {
+        document.getElementById('assessment-card').style.display = 'none';
+      }
+      renderPinList();
+    }
+
+    async function savePin() {
+      const payload = {
+        label: document.getElementById('p-label').value.trim() || document.getElementById('p-species').value.trim(),
+        species: document.getElementById('p-species').value.trim(),
+        lat: parseFloat(document.getElementById('p-lat').value),
+        lon: parseFloat(document.getElementById('p-lon').value),
+        dbh: parseFloat(document.getElementById('p-dbh').value),
+        height: parseFloat(document.getElementById('p-height').value),
+        spread: parseFloat(document.getElementById('p-spread').value),
+        condition: parseInt(document.getElementById('p-condition').value, 10),
+        sun_exposure: document.getElementById('p-sun').value,
+        canopy_position: document.getElementById('p-canopy').value,
+        topo_position: document.getElementById('p-topo').value,
+        roots: parseInt(document.getElementById('p-roots').value, 10),
+        roadway: parseInt(document.getElementById('p-roadway').value, 10),
+        structure: parseInt(document.getElementById('p-structure').value, 10),
+        delta_type: document.getElementById('p-delta-type').value,
+        delta_notes: document.getElementById('p-delta-notes').value.trim(),
+        lidar_sun_hours_season: currentLidarProfile?.sun_hours_season_est ?? null,
+        lidar_open_sky_pct: currentLidarProfile?.open_sky_pct_est ?? null,
+        lidar_tree_height_ft: currentLidarProfile?.tree_height_ft ?? null,
+        lidar_neighbor_max_ft: currentLidarProfile?.neighbor_max_ft ?? null,
+        lidar_tpi_m: currentLidarProfile?.tpi_m ?? null,
+        lidar_profile: currentLidarProfile
+      };
+
+      const url = selectedPinId ? `/api/pins/${selectedPinId}` : '/api/pins';
+      const method = selectedPinId ? 'PUT' : 'POST';
+      const r = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        document.getElementById('save-status').textContent = 'Error: ' + (data.error || 'Could not save pin');
+        return;
+      }
+      document.getElementById('save-status').textContent = 'Pin saved.';
+      await loadPins();
+      selectPin(data.pin.id);
+    }
+
+    async function deleteSelectedPin() {
+      if (!selectedPinId || !confirm('Delete this pin and its photos?')) return;
+      await fetch(`/api/pins/${selectedPinId}`, { method: 'DELETE' });
+      startNewPin();
+      await loadPins();
+    }
+
+    async function uploadPhoto() {
+      if (!selectedPinId) return;
+      const input = document.getElementById('photo-file');
+      if (!input.files || !input.files[0]) { alert('Choose or capture a photo first.'); return; }
+      const fd = new FormData();
+      fd.append('file', input.files[0]);
+      fd.append('photo_type', document.getElementById('photo-type').value);
+      fd.append('caption', document.getElementById('photo-caption').value.trim());
+
+      const r = await fetch(`/api/pins/${selectedPinId}/photos`, { method: 'POST', body: fd });
+      const data = await r.json();
+      if (!r.ok) { alert(data.error || 'Upload failed'); return; }
+
+      input.value = '';
+      document.getElementById('photo-caption').value = '';
+      if (data.sky_comparison) {
+        const sc = data.sky_comparison;
+        const box = document.getElementById('sky-comparison-box');
+        box.style.display = 'block';
+        box.textContent =
+          `Sky-View Photo (${sc.photo_open_sky_pct}% open sky) vs 2023 LiDAR (${sc.lidar_2023_open_sky_pct}%): ` +
+          `Δ ${sc.delta_pct >= 0 ? '+' : ''}${sc.delta_pct}% — ${sc.verdict}. (${sc.note})`;
+      }
+      await loadPins();
+      selectPin(selectedPinId);
+    }
+
+    function renderPhotos(photos) {
+      const grid = document.getElementById('photo-grid');
+      grid.innerHTML = '';
+      photos.forEach(ph => {
+        const tile = document.createElement('div');
+        tile.className = 'photo-tile';
+
+        const link = document.createElement('a');
+        link.href = ph.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const img = document.createElement('img');
+        img.src = ph.url;
+        img.alt = ph.photo_type;
+        link.appendChild(img);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const t = document.createElement('div');
+        t.style.fontWeight = '600';
+        t.textContent = ph.photo_type.replace('_', ' ');
+        meta.appendChild(t);
+
+        if (ph.sky_open_pct !== null && ph.sky_open_pct !== undefined) {
+          const s = document.createElement('div');
+          s.style.color = '#93c5fd';
+          s.textContent = `Open sky ~${ph.sky_open_pct}%`;
+          meta.appendChild(s);
+        }
+        if (ph.exif_bearing !== null && ph.exif_bearing !== undefined) {
+          const b = document.createElement('div');
+          b.className = 'muted';
+          b.textContent = `Bearing ${ph.exif_bearing}°`;
+          meta.appendChild(b);
+        }
+        if (ph.caption) {
+          const c = document.createElement('div');
+          c.className = 'muted';
+          c.textContent = ph.caption;
+          meta.appendChild(c);
+        }
+
+        tile.appendChild(link);
+        tile.appendChild(meta);
+        grid.appendChild(tile);
+      });
+    }
+
+    async function assessSelectedPin() {
+      if (!selectedPinId) return;
+      document.getElementById('save-status').textContent = 'Running 5-year root-stress, USDA soil & pest risk assessment...';
+      const r = await fetch(`/api/pins/${selectedPinId}/assess`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        document.getElementById('save-status').textContent = 'Error: ' + (data.error || 'Assessment failed');
+        return;
+      }
+      document.getElementById('save-status').textContent = 'Assessment complete.';
+      renderAssessment(data);
+      await loadPins();
+      renderPinList();
+    }
+
+    function renderAssessment(data) {
+      const a = data.assessment;
+      const soil = data.soil;
+      document.getElementById('assessment-card').style.display = 'block';
+
+      const hdr = document.getElementById('assessment-header');
+      hdr.innerHTML = '';
+      const pills = [
+        [`${a.risk_level} Risk (${a.aggregated_risk_score}/10)`, `pill-${a.risk_level}`],
+        [`Root Reserve: ${a.root_reserve_pct}%`, ''],
+        [`Chronic Debt: ${a.chronic_root_debt_score}/10`, ''],
+        [`Root/Moisture: ${a.drought_susceptibility}`, ''],
+        [`Struct: ${a.structural_risk}`, ''],
+        [`Pest: ${a.pest_risk_score}`, '']
+      ];
+      pills.forEach(([txt, cls]) => {
+        const sp = document.createElement('span');
+        sp.className = 'pill ' + cls;
+        sp.textContent = txt;
+        hdr.appendChild(sp);
+      });
+
+      document.getElementById('assessment-soil').textContent = soil
+        ? `USDA Soil: ${soil.map_unit_name} — ${soil.details}`
+        : 'USDA Soil: unavailable';
+
+      const evList = document.getElementById('assessment-events');
+      evList.innerHTML = '';
+      (a.recent_droughts || []).forEach(ev => {
+        const li = document.createElement('li');
+        li.textContent = ev;
+        evList.appendChild(li);
+      });
+      if (!(a.recent_droughts || []).length) {
+        const li = document.createElement('li');
+        li.textContent = 'No major 5-year drought or saturation events flagged.';
+        evList.appendChild(li);
+      }
+
+      const fList = document.getElementById('assessment-factors');
+      fList.innerHTML = '';
+      (a.risk_factors || []).forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        fList.appendChild(li);
+      });
+      if (a.recommendations) {
+        const li = document.createElement('li');
+        li.style.borderLeftColor = '#eab308';
+        li.textContent = 'Recommendation: ' + a.recommendations;
+        fList.appendChild(li);
+      }
+    }
+
+    initMap();
+    loadPins();
+  </script>
+</body>
+</html>

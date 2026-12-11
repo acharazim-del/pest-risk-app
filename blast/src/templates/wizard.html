@@ -15,10 +15,16 @@
         <div
             style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px;">
             <h2 style="margin: 0; color: #667eea;">B.L.A.S.T. Tree Risk Assessor</h2>
-            <button type="button" class="btn-secondary" onclick="window.location.href='/pest-dashboard'"
-                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
-                🐛 Pest Dashboard
-            </button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" onclick="window.location.href='/property-map'"
+                    style="background: #1e293b; color: white; border: none;">
+                    🗺️ Property Map
+                </button>
+                <button type="button" class="btn-secondary" onclick="window.location.href='/pest-dashboard'"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                    🐛 Pest Dashboard
+                </button>
+            </div>
         </div>
 
         <form id="riskForm">

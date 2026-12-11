@@ -2,10 +2,11 @@ import json
 import logging
 import os
 import sys
+from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 # Allow running both as `python -m src.app` and directly
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,6 +15,18 @@ from src.alert_monitor import get_regional_pest_context
 from src.data_models import ContextFactors, Location, Tree
 from src.forecast_service import ForecastService
 from src.gdd import get_cumulative_gdd
+from src.lidar_context import fetch_ct_eco_lidar_profile
+from src.property_store import (
+    SAFE_FILENAME_RE,
+    UPLOAD_DIR,
+    add_pin_photo,
+    create_pin,
+    delete_pin,
+    get_pin,
+    list_pins,
+    save_pin_assessment,
+    update_pin,
+)
 from src.pest_models.diseases import (
     brown_patch_risk,
     dollar_spot_risk,
@@ -107,6 +120,202 @@ def home():
 @app.route("/pest-dashboard")
 def pest_dashboard():
     return render_template("pest_dashboard.html")
+
+
+@app.route("/property-map")
+def property_map():
+    return render_template("property_map.html")
+
+
+@app.route("/api/lidar/sample", methods=["GET"])
+def sample_lidar():
+    """Live ~1s CT ECO 2023 LiDAR sample (tree height, neighbor canopy, TPI, horizon sun est)."""
+    try:
+        lat = float(request.args["lat"])
+        lon = float(request.args["lon"])
+        profile = fetch_ct_eco_lidar_profile(lat, lon)
+        return jsonify(profile)
+    except (KeyError, ValueError):
+        return jsonify({"error": "Valid lat and lon query parameters are required."}), 400
+    except Exception:
+        logger.exception("Error in /api/lidar/sample")
+        return jsonify({"error": "Unable to sample CT ECO LiDAR."}), 500
+
+
+@app.route("/api/pins", methods=["GET"])
+def api_list_pins():
+    return jsonify({"pins": list_pins()})
+
+
+@app.route("/api/pins", methods=["POST"])
+def api_create_pin():
+    try:
+        payload = request.json or {}
+        if "lat" not in payload or "lon" not in payload:
+            return jsonify({"error": "lat and lon are required."}), 400
+        pin = create_pin(payload)
+        return jsonify({"pin": pin}), 201
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid pin data."}), 400
+    except Exception:
+        logger.exception("Error creating pin")
+        return jsonify({"error": "Unable to create pin."}), 500
+
+
+@app.route("/api/pins/<int:pin_id>", methods=["PUT"])
+def api_update_pin(pin_id: int):
+    try:
+        payload = request.json or {}
+        pin = update_pin(pin_id, payload)
+        if not pin:
+            return jsonify({"error": "Pin not found."}), 404
+        return jsonify({"pin": pin})
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid pin update."}), 400
+    except Exception:
+        logger.exception("Error updating pin %s", pin_id)
+        return jsonify({"error": "Unable to update pin."}), 500
+
+
+@app.route("/api/pins/<int:pin_id>", methods=["DELETE"])
+def api_delete_pin(pin_id: int):
+    if not delete_pin(pin_id):
+        return jsonify({"error": "Pin not found."}), 404
+    return jsonify({"success": True})
+
+
+@app.route("/api/pins/<int:pin_id>/photos", methods=["POST"])
+def api_upload_pin_photo(pin_id: int):
+    pin = get_pin(pin_id)
+    if not pin:
+        return jsonify({"error": "Pin not found."}), 404
+    if "file" not in request.files:
+        return jsonify({"error": "No photo file provided."}), 400
+    f = request.files["file"]
+    photo_type = request.form.get("photo_type", "general")
+    caption = request.form.get("caption", "")
+    try:
+        photo = add_pin_photo(
+            pin_id,
+            f.read(),
+            original_name=f.filename or "",
+            photo_type=photo_type,
+            caption=caption,
+        )
+        updated_pin = get_pin(pin_id)
+        # Compare sky_view photo against 2023 LiDAR open_sky_pct if both exist
+        comparison = None
+        if photo.get("sky_open_pct") is not None and updated_pin and updated_pin.get("lidar_profile"):
+            lidar_sky = updated_pin["lidar_profile"].get("open_sky_pct_est")
+            if lidar_sky is not None:
+                diff = round(photo["sky_open_pct"] - float(lidar_sky), 1)
+                if diff >= 15.0:
+                    verdict = "More open sky than 2023 LiDAR (likely tree removal / crown thinning since 2023)"
+                elif diff <= -15.0:
+                    verdict = "More shaded than 2023 LiDAR (leaf-on canopy closure or new growth since 2023)"
+                else:
+                    verdict = "Closely matches 2023 LiDAR horizon"
+                comparison = {
+                    "photo_open_sky_pct": photo["sky_open_pct"],
+                    "lidar_2023_open_sky_pct": lidar_sky,
+                    "delta_pct": diff,
+                    "verdict": verdict,
+                    "note": "Uncalibrated sky-fraction estimate from upward photo.",
+                }
+        return jsonify({"photo": photo, "pin": updated_pin, "sky_comparison": comparison}), 201
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    except Exception:
+        logger.exception("Error uploading photo for pin %s", pin_id)
+        return jsonify({"error": "Unable to process photo upload."}), 500
+
+
+@app.route("/api/uploads/<filename>", methods=["GET"])
+def api_serve_upload(filename: str):
+    # SECURITY: strict regex prevents path traversal
+    if not SAFE_FILENAME_RE.match(filename):
+        return jsonify({"error": "Invalid filename."}), 400
+    return send_from_directory(UPLOAD_DIR, filename)
+
+
+@app.route("/api/pins/<int:pin_id>/assess", methods=["POST"])
+def api_assess_pin(pin_id: int):
+    pin = get_pin(pin_id)
+    if not pin:
+        return jsonify({"error": "Pin not found."}), 404
+    try:
+        req = request.json or {}
+        target_date = req.get("date") or None
+
+        # Fold post-2023 site delta overrides directly into root disturbance & notes
+        eff_roots = int(pin["roots"])
+        extra_notes = []
+        delta_type = pin.get("delta_type", "none")
+        if delta_type == "grade_fill":
+            eff_roots = max(eff_roots, 3)
+            extra_notes.append("POST-2023 DELTA: Grade fill over root zone (high root suffocation/hypoxia risk)")
+        elif delta_type == "grade_cut":
+            eff_roots = max(eff_roots, 2)
+            extra_notes.append("POST-2023 DELTA: Grade cut / root severance near CRZ")
+        elif delta_type == "removed_tree":
+            extra_notes.append("POST-2023 DELTA: Tree/canopy removed since 2023 LiDAR flight")
+        elif delta_type == "added_tree":
+            extra_notes.append("POST-2023 DELTA: Newly planted since 2023 LiDAR (restricted establishment root volume)")
+        elif delta_type == "crown_pruned":
+            extra_notes.append("POST-2023 DELTA: Crown pruned/raised since 2023 LiDAR")
+        if pin.get("delta_notes"):
+            extra_notes.append(f"Field delta note: {pin['delta_notes']}")
+
+        ctx = ContextFactors(
+            proximity_to_roadway=int(pin["roadway"]),
+            proximity_to_structure=int(pin["structure"]),
+            rootzone_disturbance=eff_roots,
+            notes=" | ".join(filter(None, [pin.get("notes", ""), *extra_notes])),
+            sun_exposure=pin.get("sun_exposure", "unknown"),
+            canopy_position=pin.get("canopy_position", "unknown"),
+            topo_position=pin.get("topo_position", "unknown"),
+            lidar_sun_hours_season=pin.get("lidar_sun_hours_season"),
+            lidar_open_sky_pct=pin.get("lidar_open_sky_pct"),
+            lidar_tree_height_ft=pin.get("lidar_tree_height_ft"),
+            lidar_neighbor_max_ft=pin.get("lidar_neighbor_max_ft"),
+            lidar_tpi_m=pin.get("lidar_tpi_m"),
+        )
+        tree = Tree(
+            species=pin["species"],
+            dbh_inches=float(pin["dbh"]),
+            height_feet=float(pin["height"]),
+            canopy_spread_feet=float(pin["spread"]),
+            condition_score=int(pin["condition"]),
+            location=Location(float(pin["lat"]), float(pin["lon"])),
+            context_factors=ctx,
+        )
+
+        env_data = weather_service.fetch_weather(tree.location.latitude, tree.location.longitude, target_date)
+        soil_data = soil_service.fetch_soil_data(tree.location.latitude, tree.location.longitude)
+        env_data.soil = soil_data
+        assessment = risk_engine.calculate_risk(tree, env_data)
+
+        # Prepend post-2023 delta notes into risk factors so they're prominent
+        for note in reversed(extra_notes):
+            assessment.risk_factors.insert(0, note)
+
+        result_payload = {
+            "assessment": asdict(assessment),
+            "soil": asdict(soil_data) if soil_data else None,
+            "weather": {
+                "temp": env_data.temperature,
+                "precip": env_data.recent_precipitation,
+                "et0_60d": env_data.et0_60d,
+                "water_balance_60d": env_data.water_balance_60d,
+                "soil_moisture_root": env_data.soil_moisture_root,
+                "wind": env_data.wind_speed,
+            },
+        }
+        save_pin_assessment(pin_id, result_payload)
+        return jsonify({**result_payload, "pin": get_pin(pin_id)})
+    except Exception:
+        logger.exception("Error assessing pin %s", pin_id)
+        return jsonify({"error": "Unable to assess property pin."}), 500
 
 
 @app.route("/api/assess", methods=["POST"])

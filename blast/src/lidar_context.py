@@ -18,11 +18,196 @@ into the Tree Risk Assessor. Supports two workflows:
 from __future__ import annotations
 
 import csv
+import json
+import logging
 import math
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, List, Optional
+
+import requests
 
 from .data_models import ContextFactors
+
+logger = logging.getLogger(__name__)
+
+CT_ECO_DSM_URL = "https://cteco.uconn.edu/ctraster/rest/services/elevation/MaxSurfaceHeight_2023/ImageServer/getSamples"
+CT_ECO_DEM_URL = "https://cteco.uconn.edu/ctraster/rest/services/elevation/Statewide2023/ImageServer/getSamples"
+FT_PER_M = 3.28084
+
+
+def _offset_latlon(lat: float, lon: float, dist_m: float, bearing_deg: float) -> tuple[float, float]:
+    rad = math.radians(bearing_deg)
+    dlat = (dist_m * math.cos(rad)) / 111_320.0
+    dlon = (dist_m * math.sin(rad)) / (111_320.0 * math.cos(math.radians(lat)))
+    return lat + dlat, lon + dlon
+
+
+def _safe_float(val: Any) -> Optional[float]:
+    if val is None or val == "" or str(val).lower() == "nodata":
+        return None
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch_ct_eco_lidar_profile(lat: float, lon: float) -> Dict[str, Any]:
+    """
+    Queries CT ECO 2023 Statewide QL1 LiDAR ImageServers (MaxSurfaceHeight_2023 DSM
+    and Statewide2023 Bare-Earth DEM) using two fast batch /getSamples calls (~1 s).
+
+    Extracts at `(lat, lon)`:
+      - ground_elev_ft, dsm_elev_ft, tree_height_ft
+      - neighbor_max_ft & canopy_position (open_grown / dominant / codominant / suppressed)
+      - tpi_m & topo_position (ridge / slope / flat / depression)
+      - estimated growing-season direct-sun hours & open_sky_pct from 2023 horizon angles
+        (explicitly labeled as a 2023 leaf-off LiDAR horizon estimate)
+    """
+    lat_f = float(lat)
+    lon_f = float(lon)
+    if not (40.9 <= lat_f <= 42.1 and -73.8 <= lon_f <= -71.7):
+        return {
+            "available": False,
+            "reason": "Coordinates are outside Connecticut CT ECO 2023 LiDAR coverage.",
+        }
+
+    # Build multipoint ring:
+    # [0] center
+    # [1..8] 8 compass bearings at 12 m (~39 ft)
+    # [9..16] 8 compass bearings at 25 m (~82 ft)
+    # [17..21] southern arc (E, SE, S, SW, W) at 45 m (~148 ft) for tall-tree shadows
+    bearings_8 = [0, 45, 90, 135, 180, 225, 270, 315]
+    bearings_south = [90, 135, 180, 225, 270]
+
+    pts_meta: List[tuple[str, float, float, float, float]] = [("center", 0.0, 0.0, lat_f, lon_f)]
+    for b in bearings_8:
+        plat, plon = _offset_latlon(lat_f, lon_f, 12.0, b)
+        pts_meta.append(("ring12", 12.0, float(b), plat, plon))
+    for b in bearings_8:
+        plat, plon = _offset_latlon(lat_f, lon_f, 25.0, b)
+        pts_meta.append(("ring25", 25.0, float(b), plat, plon))
+    for b in bearings_south:
+        plat, plon = _offset_latlon(lat_f, lon_f, 45.0, b)
+        pts_meta.append(("ring45", 45.0, float(b), plat, plon))
+
+    mp_geom = json.dumps(
+        {
+            "points": [[p[4], p[3]] for p in pts_meta],
+            "spatialReference": {"wkid": 4326},
+        }
+    )
+    params = {
+        "geometry": mp_geom,
+        "geometryType": "esriGeometryMultipoint",
+        "returnFirstValueOnly": "true",
+        "f": "json",
+    }
+
+    try:
+        r_dsm = requests.get(CT_ECO_DSM_URL, params=params, timeout=12)
+        r_dem = requests.get(CT_ECO_DEM_URL, params=params, timeout=12)
+        r_dsm.raise_for_status()
+        r_dem.raise_for_status()
+        dsm_samples = r_dsm.json().get("samples", [])
+        dem_samples = r_dem.json().get("samples", [])
+    except Exception as e:
+        logger.warning("CT ECO LiDAR batch query failed: %s", e)
+        return {"available": False, "reason": "CT ECO LiDAR service temporarily unavailable."}
+
+    if not dsm_samples or not dem_samples:
+        return {"available": False, "reason": "No LiDAR samples returned for this location."}
+
+    dsm_vals = [_safe_float(s.get("value")) for s in dsm_samples]
+    dem_vals = [_safe_float(s.get("value")) for s in dem_samples]
+
+    c_dsm = dsm_vals[0] if dsm_vals else None
+    c_dem = dem_vals[0] if dem_vals else None
+    if c_dsm is None or c_dem is None:
+        return {"available": False, "reason": "NoData returned at this coordinate."}
+
+    tree_h_ft = max(0.0, round(c_dsm - c_dem, 1))
+
+    # Neighbor canopy heights (12m + 25m rings) & Bare-earth TPI (25m ring)
+    neighbor_heights: List[float] = []
+    ring_dems: List[float] = []
+    # Horizon obstruction angle per compass bearing (degrees above 5 ft eye/crown-base height)
+    horizon_by_bearing: Dict[int, float] = {b: 0.0 for b in bearings_8}
+
+    eval_z_ft = c_dem + 5.0
+    n_samples = min(len(pts_meta), len(dsm_vals), len(dem_vals))
+    for i in range(1, n_samples):
+        tag, dist_m, brg, _, _ = pts_meta[i]
+        dsm_i, dem_i = dsm_vals[i], dem_vals[i]
+        if dsm_i is None or dem_i is None:
+            continue
+        chm_i = max(0.0, dsm_i - dem_i)
+        if tag in ("ring12", "ring25"):
+            neighbor_heights.append(chm_i)
+        if tag == "ring25":
+            ring_dems.append(dem_i)
+
+        dist_ft = dist_m * FT_PER_M
+        elev_diff_ft = dsm_i - eval_z_ft
+        angle_deg = math.degrees(math.atan2(max(0.0, elev_diff_ft), dist_ft))
+        b_int = int(brg)
+        if angle_deg > horizon_by_bearing.get(b_int, 0.0):
+            horizon_by_bearing[b_int] = angle_deg
+
+    neighbor_max_ft = round(max(neighbor_heights), 1) if neighbor_heights else 0.0
+    tpi_ft = (c_dem - (sum(ring_dems) / len(ring_dems))) if ring_dems else 0.0
+    tpi_m = round(tpi_ft / FT_PER_M, 2)
+
+    # Estimate growing-season (Apr-Oct) direct-sun hours & open-sky % at 41.5°N
+    # Representative hourly sun altitude & azimuth slots across a CT growing-season day
+    # (7am to 7pm solar time; 12 hourly slots across E -> SE -> S -> SW -> W)
+    solar_slots = [
+        (90, 18.0), (90, 30.0), (135, 42.0), (135, 53.0),
+        (180, 61.0), (180, 65.0), (180, 61.0), (225, 53.0),
+        (225, 42.0), (270, 30.0), (270, 18.0),
+    ]
+    sunlit_hrs = 0.0
+    for az, alt in solar_slots:
+        obstr = horizon_by_bearing.get(az, 0.0)
+        if alt > obstr + 3.0:
+            sunlit_hrs += 1.0
+        elif alt > obstr - 3.0:
+            sunlit_hrs += 0.5
+
+    # If point itself sits under a tall canopy (>18 ft overhead), direct ground/understory sun is further reduced
+    overhead_canopy = tree_h_ft >= 18.0
+    if overhead_canopy:
+        sunlit_hrs_ground = round(sunlit_hrs * 0.45, 1)
+    else:
+        sunlit_hrs_ground = round(sunlit_hrs, 1)
+
+    # Sky view factor approximation from 8-direction horizon angles: SVF ≈ mean(cos²(h))
+    svf = sum(math.cos(math.radians(min(85.0, a))) ** 2 for a in horizon_by_bearing.values()) / len(
+        horizon_by_bearing
+    )
+    if overhead_canopy:
+        svf *= 0.55
+    open_sky_pct = round(svf * 100.0, 1)
+
+    canopy_pos = classify_canopy_position(tree_h_ft if tree_h_ft >= 8.0 else None, neighbor_max_ft)
+    topo_pos = classify_topo_position(tpi_m)
+    sun_exp = classify_sun_exposure(sunlit_hrs_ground, open_sky_pct)
+
+    return {
+        "available": True,
+        "source": "CT ECO 2023 Statewide QL1 LiDAR (MaxSurfaceHeight_2023 & Statewide2023)",
+        "caveat": "2023 spring leaf-off LiDAR snapshot; verify removals/plantings/grade changes via field photos or delta overrides.",
+        "ground_elev_ft": round(c_dem, 1),
+        "dsm_elev_ft": round(c_dsm, 1),
+        "tree_height_ft": tree_h_ft,
+        "neighbor_max_ft": neighbor_max_ft,
+        "tpi_m": tpi_m,
+        "sun_hours_season_est": sunlit_hrs_ground,
+        "open_sky_pct_est": open_sky_pct,
+        "sun_exposure": sun_exp,
+        "canopy_position": canopy_pos,
+        "topo_position": topo_pos,
+        "horizon_deg": {str(k): round(v, 1) for k, v in horizon_by_bearing.items()},
+    }
 
 
 def classify_sun_exposure(

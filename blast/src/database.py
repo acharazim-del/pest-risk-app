@@ -81,6 +81,51 @@ CREATE TABLE IF NOT EXISTS regional_alerts (
     fetched_at TEXT NOT NULL,
     PRIMARY KEY (source, pest_id)
 );
+
+CREATE TABLE IF NOT EXISTS property_pins (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    label TEXT NOT NULL,
+    species TEXT NOT NULL,
+    dbh REAL DEFAULT 12.0,
+    height REAL DEFAULT 35.0,
+    spread REAL DEFAULT 25.0,
+    condition INTEGER DEFAULT 3,
+    lat REAL NOT NULL,
+    lon REAL NOT NULL,
+    roadway INTEGER DEFAULT 0,
+    structure INTEGER DEFAULT 0,
+    roots INTEGER DEFAULT 0,
+    sun_exposure TEXT DEFAULT 'unknown',
+    canopy_position TEXT DEFAULT 'unknown',
+    topo_position TEXT DEFAULT 'unknown',
+    lidar_sun_hours_season REAL,
+    lidar_open_sky_pct REAL,
+    lidar_tree_height_ft REAL,
+    lidar_neighbor_max_ft REAL,
+    lidar_tpi_m REAL,
+    delta_type TEXT DEFAULT 'none',
+    delta_notes TEXT DEFAULT '',
+    notes TEXT DEFAULT '',
+    lidar_json TEXT,
+    last_assessment_json TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pin_photos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pin_id INTEGER NOT NULL,
+    photo_type TEXT NOT NULL DEFAULT 'general',
+    filename TEXT NOT NULL,
+    original_name TEXT DEFAULT '',
+    caption TEXT DEFAULT '',
+    exif_lat REAL,
+    exif_lon REAL,
+    exif_bearing REAL,
+    sky_open_pct REAL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (pin_id) REFERENCES property_pins(id) ON DELETE CASCADE
+);
 """
 
 _MIGRATIONS = {
