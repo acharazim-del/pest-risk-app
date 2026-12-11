@@ -67,6 +67,20 @@ CREATE TABLE IF NOT EXISTS settings (
     key TEXT UNIQUE,
     value TEXT
 );
+
+CREATE TABLE IF NOT EXISTS regional_alerts (
+    source TEXT NOT NULL,
+    pest_id TEXT NOT NULL,
+    status TEXT,
+    title TEXT,
+    snippet TEXT,
+    url TEXT,
+    observed_date TEXT,
+    metric_value REAL,
+    metric_baseline REAL,
+    fetched_at TEXT NOT NULL,
+    PRIMARY KEY (source, pest_id)
+);
 """
 
 _MIGRATIONS = {

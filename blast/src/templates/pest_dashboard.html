@@ -1131,6 +1131,63 @@
                 </div>
             `;
 
+            // Regional Outbreak & Surveillance Context (XSS-safe DOM creation)
+            if (pest.regional_context && pest.regional_context.signals && pest.regional_context.signals.length > 0) {
+                const bodyEl = card.querySelector('.card-body');
+                if (bodyEl) {
+                    const box = document.createElement('div');
+                    box.style.marginTop = '10px';
+                    box.style.padding = '8px 10px';
+                    box.style.borderRadius = '8px';
+                    box.style.background = 'rgba(255,255,255,0.05)';
+                    box.style.fontSize = '0.85rem';
+
+                    const pressure = pest.regional_context.pressure || 'NORMAL';
+                    const pColors = {
+                        OUTBREAK_WATCH: '#ef4444',
+                        SURGE: '#ef4444',
+                        CONFIRMED_ACTIVE: '#f59e0b',
+                        ELEVATED: '#f59e0b',
+                        SUPPRESSED: '#10b981',
+                        LOW_POPULATION: '#10b981',
+                    };
+                    box.style.borderLeft = `3px solid ${pColors[pressure] || '#667eea'}`;
+
+                    const hdr = document.createElement('div');
+                    hdr.style.fontWeight = '600';
+                    hdr.style.marginBottom = '4px';
+                    hdr.style.color = pColors[pressure] || '#cbd5e1';
+                    hdr.textContent = `Regional Pressure: ${pressure.replace(/_/g, ' ')}`;
+                    box.appendChild(hdr);
+
+                    pest.regional_context.signals.slice(0, 3).forEach(sig => {
+                        const row = document.createElement('div');
+                        row.style.marginTop = '3px';
+                        row.style.color = '#cbd5e1';
+
+                        const srcSpan = document.createElement('strong');
+                        srcSpan.textContent = (sig.source || 'Alert') + ': ';
+                        row.appendChild(srcSpan);
+
+                        const txtSpan = document.createElement('span');
+                        txtSpan.textContent = sig.text || '';
+                        row.appendChild(txtSpan);
+
+                        if (sig.url && (sig.url.startsWith('https://') || sig.url.startsWith('http://'))) {
+                            const link = document.createElement('a');
+                            link.href = sig.url;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.textContent = ' [source]';
+                            link.style.color = '#93c5fd';
+                            row.appendChild(link);
+                        }
+                        box.appendChild(row);
+                    });
+                    bodyEl.appendChild(box);
+                }
+            }
+
             // Drag events
             card.addEventListener('dragstart', handleDragStart);
             card.addEventListener('dragover', handleDragOver);

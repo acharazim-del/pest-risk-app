@@ -10,6 +10,7 @@ from flask import Flask, jsonify, render_template, request
 # Allow running both as `python -m src.app` and directly
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from src.alert_monitor import get_regional_pest_context
 from src.data_models import ContextFactors, Location, Tree
 from src.forecast_service import ForecastService
 from src.gdd import get_cumulative_gdd
@@ -205,6 +206,15 @@ def get_pest_models():
         ytd_gdd50 = round(get_cumulative_gdd(50, station_id, target_date=target_date), 1)
         ytd_gdd32 = round(get_cumulative_gdd(32, station_id, target_date=target_date), 1)
 
+        include_alerts = request.args.get("alerts", "1") != "0"
+        regional_ctx = get_regional_pest_context(
+            lat,
+            lon,
+            station_id=station_id,
+            target_date=target_date,
+            include_live_feeds=include_alerts,
+        )
+
         for pest in registry["pests"]:
             pest_id = pest["id"]
             gdd_base = pest.get("data_requirements", {}).get("gdd_base")
@@ -243,6 +253,8 @@ def get_pest_models():
                 "location": f"{lat}, {lon}",
                 "date": target_date,
             }
+            if pest_id in regional_ctx:
+                pest["regional_context"] = regional_ctx[pest_id]
 
         return jsonify(registry)
     except ValueError:
@@ -329,6 +341,56 @@ def remove_pest_model(pest_id):
     except Exception:
         logger.exception("Error deleting pest model %s", pest_id)
         return jsonify({"error": "Unable to remove pest model."}), 500
+
+
+@app.route("/api/regional-alerts", methods=["GET"])
+def get_regional_alerts():
+    """Return CT/UMass/CAES/iNaturalist regional surveillance + multi-year biocontrol carryover."""
+    try:
+        location = request.args.get("location", "06424")
+        target_date = request.args.get("date", "").strip() or None
+        force_refresh = request.args.get("refresh", "0") == "1"
+
+        zip_to_coords = {
+            "06517": (41.38, -72.90),
+            "06514": (41.38, -72.90),
+            "06106": (41.76, -72.67),
+            "06095": (41.85, -72.64),
+            "06424": (41.58, -72.50),
+            "06426": (41.35, -72.39),
+        }
+        if "," in location:
+            lat, lon = map(float, location.split(","))
+        else:
+            lat, lon = zip_to_coords.get(location, (41.58, -72.50))
+
+        if target_date:
+            datetime.strptime(target_date, "%Y-%m-%d")
+
+        station = weather_service.find_closest_station(lat, lon)
+        station_id = station["id"] if station else "unknown_loc"
+
+        ctx = get_regional_pest_context(
+            lat,
+            lon,
+            station_id=station_id,
+            target_date=target_date,
+            include_live_feeds=True,
+            force_refresh=force_refresh,
+        )
+        return jsonify(
+            {
+                "location": f"{lat}, {lon}",
+                "station_id": station_id,
+                "date": target_date or datetime.now().strftime("%Y-%m-%d"),
+                "alerts_by_pest": ctx,
+            }
+        )
+    except ValueError:
+        return jsonify({"error": "Invalid location or date format."}), 400
+    except Exception:
+        logger.exception("Error in /api/regional-alerts")
+        return jsonify({"error": "Unable to retrieve regional pest alerts."}), 500
 
 
 @app.route("/api/forecast", methods=["GET"])
