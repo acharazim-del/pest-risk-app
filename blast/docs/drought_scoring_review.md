@@ -1,6 +1,6 @@
 # Drought / Root-Stress Scoring Review — Findings & Redesign Plan
 
-*Status: research and planning only. No production code changed. Date: 2026-12-13 (round 2 added the same day: §7 decisions, §8 findings).*
+*Status: research and planning only. No production code changed. Date: 2026-12-13 (round 2 added the same day: §7 decisions, §8 findings). **Project on standby; Phase 1 not started.***
 
 ## 1. The question
 
@@ -165,6 +165,9 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 3. **Irrigation output: gallons per plant.**
 4. **Open-Meteo: yes.** A dedicated cloud environment `pest-risk-app` was created, allowing `archive-api.open-meteo.com`, `api.open-meteo.com` and `sdmdataaccess.sc.egov.usda.gov`. Nothing has to run locally. See §8.4 for the quota and licence findings.
 
+5. **Commercial use: no.** The app is for the owner's personal use for now, so the Open-Meteo free tier's non-commercial terms apply (CC BY 4.0 attribution still required). Revisit if it is ever used for paying clients.
+6. **Project status: standby.** Phase 1 has not started; owner is holding.
+
 ## 8. Round 2 findings (2026-12-13, after owner decisions)
 
 ### 8.1 The main finding holds on the app's own data
@@ -224,7 +227,7 @@ From the official pricing page (open-meteo.com/en/pricing):
 - **Design consequences for Piece 2:** cache the climatology per grid cell, never per request. A one-time fill for CT needs roughly
   150–200 cells × about 850 calls. Alternatively, take climatology from **NOAA nClimGrid** (public domain, monthly ~5 km grid back to 1895,
   mirrored on AWS), keep Open-Meteo for recent daily data only, and stay within free limits.
-  **Owner question: is the app used commercially (for paying clients)?** If yes, the free tier's terms don't cover it.
+  **Answered: not commercial (personal use for now)**, so the free tier is fine. If that changes, the free tier's terms no longer cover it.
 
 ### 8.5 Watering output: gallons per plant
 - Conversion: **1 inch of water over 1 ft² = 0.623 gallons** (UC ANR).
@@ -239,6 +242,33 @@ From the official pricing page (open-meteo.com/en/pricing):
 ### 8.6 What would improve calibration most
 Owner field records, even rough ones: **species × year × what was seen** (e.g. "2025: arborvitae dieback, most sites; red oak, none;
 sugar maple, scorch on street trees"). Ten to twenty such rows become the pass/fail cases for Piece 1. They are worth more than further tuning on weather data.
+
+### 8.7 Owner field observations, round 2 (fall-2024 drought)
+- **Arborvitae hedgerows along a woods edge**, competing with larger shade trees, showed **significantly more dieback** than the
+  same hedges away from the edge. The owner saw this **reliably and repeatedly**.
+- **Little other species-specific dieback** was noticed that year. This is soft negative evidence, from memory: maples, oaks and other
+  evergreens were not clearly hit. It agrees with the prototype (maple and oak not flagged for 2024). It argues for keeping the fall
+  pathway's frequent tier for shallow-rooted sensitive evergreens (arborvitae, rhododendron), and for not applying it to every evergreen
+  until more evidence exists. Penn State did report 2025 winter injury on holly and boxwood, so this is unsettled.
+
+**The current model gets the woods-edge case backwards.** In `src/lidar_context.py`:
+- An arborvitae (shade tolerance 3.5/5) in **deep shade** gets `et0_multiplier ×0.85`, *less* drought demand, and is noted as
+  "well suited to shaded microclimate".
+- A **suppressed** canopy position (overtopped by taller neighbours) only slows recovery (×0.78) and adds a flat light penalty.
+- Nothing reduces the **water available** to a plant that shares its root zone with large trees.
+
+So a woods-edge hedge currently scores as *less* drought-exposed than an open one, which is the opposite of what the owner sees.
+
+**Likely mechanism (not source-checked this session; verify before building):** large neighbouring trees root well beyond their
+crowns and draw down the same shallow soil the hedge depends on. Deciduous neighbours keep transpiring through September and early
+October, the exact window of the 2024 drought, and their canopies also intercept part of each rainfall. The hedge enters winter drier
+than an open-site hedge.
+
+**Design change (Piece 4 soil-water budget, feeding Piece 3):** add a root-competition modifier. When LiDAR, already in the app via
+`lidar_neighbor_max_ft` and canopy position, or a manual input shows the plant sits within the root zone of substantially taller trees,
+shrink its effective root-zone water and/or add the neighbours' extra withdrawal. Do **not** treat shade as protective for water
+balance when it comes from overtopping trees. Shade from a building is a different case. Pass/fail case for Piece 1: a woods-edge
+arborvitae must score worse than an open-site arborvitae for fall 2024.
 
 ## 9. Caveats on this review
 
