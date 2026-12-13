@@ -1,6 +1,6 @@
 # Drought / Root-Stress Scoring Review — Findings & Redesign Plan
 
-*Status: research and planning only. No production code changed. Date: 2026-12-13.*
+*Status: research and planning only. No production code changed. Date: 2026-12-13 (round 2 added the same day: §7 decisions, §8 findings).*
 
 ## 1. The question
 
@@ -119,7 +119,7 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 **Bolts onto:** `tools/backtest_root_stress_base_rate.py` (already committed with this review)
 **What is being built:** A pass/fail script that runs the root-stress model over 20 CT years and reports the share of trees flagged by year, soil and species, and checks that results match known drought years.
 **New concepts:** base rate (how often something is flagged when nothing special is happening); backtest.
-**Done looks like:** The script prints a pass/fail table. Pass criteria to agree on with you: in non-drought years, legacy flags appear on ≤ 15–20% of trees; in 2016, 2020, 2022 and 2024, sensitive species on droughty soils are flagged; sandy soils are flagged more often than loams.
+**Done looks like:** The script prints a pass/fail table. Pass criteria: overall legacy-flag rate 10–20% of plant-seasons (owner-approved); **arborvitae and rhododendron flagged for fall 2024** (owner field case); maple and oak *not* flagged for fall 2024; sandy soils flagged more often than loams; plus any further owner field records (§8.6).
 **Desktop required:** No.
 **Could go wrong:** NOAA S3 is unavailable (Phase 1: fall back to a cached CSV). Hargreaves differs from Open-Meteo ET₀ (Phase 2: once the host is allowed, run the same test on Open-Meteo data).
 **Shape:** Phase 1: under 1 session. Phase 2: short.
@@ -127,7 +127,7 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 ### Piece 2 — Anomaly-based event detection (the core fix)
 **Stakes:** High for credibility. This is the change that stops every tree from being flagged.
 **Bolts onto:** `src/root_stress.py` and `src/weather_service.py`
-**What is being built:** Replace the fixed-inch thresholds with percentiles of 2- and 3-month P−ET₀, compared against a 30-year climatology for the tree's weather grid cell. Use Open-Meteo's archive, which covers ERA5 back to 1940; fetch once per cell and cache. Event tiers follow the US Drought Monitor: ≤10th percentile = Severe, ≤5th = Extreme. Extra weight goes to August–September events.
+**What is being built:** Replace the fixed-inch thresholds with percentiles of 2- and 3-month P−ET₀, compared against a 30-year climatology for the tree's weather grid cell. Source: Open-Meteo archive cached once per grid cell (about 850 calls per cell; quota and licence in §8.4), or NOAA nClimGrid for climatology plus Open-Meteo for recent days only. Event tiers follow the US Drought Monitor: ≤10th percentile = Severe, ≤5th = Extreme. Extra weight goes to August–September events.
 **New concepts:** climatology and percentiles; caching a one-time download.
 **Done looks like:** Piece 1 test passes. The detected event list differs by year and matches the known CT droughts.
 **Could go wrong:** The 30-year fetch is large or slow (cache per grid cell; Phase 1). A cell is missing history (fall back to the nearest cached cell; Phase 2). The first assessment for a new area is slow (Phase 2).
@@ -135,7 +135,7 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 
 ### Piece 3 — Replace "root reserve debt" with a time-limited legacy flag
 **Bolts onto:** `src/root_stress.py` and `risk_engine.py`, where the chronic score is combined
-**What is being built:** Each qualifying event creates a legacy that fades to zero over 2 growing seasons for broadleaf species and 3–4 for conifers, lengthened for diffuse-porous species and late-season events. Two qualifying events inside the window compound, more strongly for conifers. Remove the `chronic_debt × 0.85` minimum and the year-round display of stress. Output a plain-language scouting window instead of "reserve %".
+**What is being built:** Two pathways (§8.3): summer water shortfall (all species) and dry soil going into winter (evergreens). A plant-specific vulnerable season and rarity tier decide whether a season qualifies. Each qualifying event creates a legacy that fades to zero over 2 growing seasons for broadleaf species and 3–4 for conifers, lengthened for diffuse-porous species and late-season events. Two qualifying events inside the window compound, more strongly for conifers. Remove the `chronic_debt × 0.85` minimum and the year-round display of stress. Output a plain-language scouting window instead of "reserve %".
 **New concepts:** decay function, meaning a flag that fades over time.
 **Done looks like:** In Piece 1, a 2022-drought tree shows a legacy in 2023–24 and none in 2026; most trees in most years show no legacy.
 **Shape:** Phase 1: 1 session. Phase 2: 1 session.
@@ -144,7 +144,7 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 ### Piece 4 — Daily soil-water budget, the "water now" output
 **Stakes:** Highest client-facing value. It turns the tool into an irrigation decision aid.
 **Bolts onto:** `weather_service.py` (daily precipitation, ET₀ and 7-day forecast are already fetched) plus the SSURGO AWS already pulled
-**What is being built:** A per-tree daily water budget. Capacity comes from AWS scaled to rooting depth; demand comes from ET₀ × the site multiplier × a tree coefficient. Output is the current % of available water, the date stress began, inches needed to refill, and a projection of when the tree reaches critical without rain.
+**What is being built:** A per-tree daily water budget. Capacity comes from AWS scaled to rooting depth; demand comes from ET₀ × the site multiplier × a tree coefficient. Output is the current % of available water, the date stress began, **gallons per watering** (§8.5: inches to refill × 0.623 × dripline ft², cross-checked against 5–15 gal per inch of trunk diameter), and a projection of when the plant reaches critical without rain. In the fall it gives a before-freeze watering instruction for evergreens.
 **New concepts:** water-balance "bucket" model; FAO-56 depletion.
 **Done looks like:** For a test tree in Aug 2022, it reports stress and a refill amount. For Aug 2023, a wet summer, it reports OK.
 **Could go wrong:** SSURGO AWS describes the soil, not the root zone (urban fill and compaction). Expose a manual override (Phase 1). Irrigated trees will read falsely dry. Add an "irrigated" input (Phase 1).
@@ -158,15 +158,91 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 
 **Recommended order:** 1 → 2 → 3 gives the smallest change that fixes "everything is flagged". 4 is the biggest gain in actionability and can be built in parallel with 2 and 3. 5 and 6 are small follow-ons.
 
-## 7. Open decisions for the owner
+## 7. Owner decisions (resolved 2026-12-13)
 
-1. **Target base rate.** What share of trees should carry a legacy flag in an average year? My recommendation is about 10–20%, matching the top decile of local dryness plus sensitive sites.
-2. **Network access.** Open-Meteo (`archive-api.open-meteo.com`) is blocked in this cloud sandbox. It is needed to run the Piece 1 and 2 tests on the same data the app uses. The alternative is NOAA station data only.
-3. **Irrigation output.** Should Piece 4 report inches to apply, or gallons for the tree's root zone (gallons ≈ inches × 0.623 × area in ft²)?
+1. **Target base rate: 10–20%** of plant-seasons carry a legacy flag in an average year.
+2. **Field calibration case (owner's observation):** after the **fall-2024 drought**, nearly every **arborvitae** and **rhododendron** showed significant dieback. The legacy flag must be active for those plants from fall 2024. This becomes a pass/fail check in Piece 1.
+3. **Irrigation output: gallons per plant.**
+4. **Open-Meteo: yes.** A dedicated cloud environment `pest-risk-app` was created, allowing `archive-api.open-meteo.com`, `api.open-meteo.com` and `sdmdataaccess.sc.egov.usda.gov`. Nothing has to run locally. See §8.4 for the quota and licence findings.
 
-## 8. Caveats on this review
+## 8. Round 2 findings (2026-12-13, after owner decisions)
 
-- ET₀ in the test is Hargreaves, not Open-Meteo Penman-Monteith. The direction of the finding held even with a 20% cut.
+### 8.1 The main finding holds on the app's own data
+I pulled 35 years of Open-Meteo ERA5 data (Hamden, 41.38 / −72.90; FAO-56 ET₀ plus root-zone soil moisture, the
+inputs production uses) and re-ran the current model. Over 3,840 runs, **99% scored chronic debt ≥ 4** (median 7.9).
+The Hargreaves caveat in §3 no longer matters.
+
+### 8.2 Fall 2024 was extreme by any measure
+| Source | Sep–Oct 2024 rank (driest = 1) |
+|---|---|
+| Hartford-Bradley station, 1949–2024 | **1 of 76** (1.17″ rain; median 7.59″) |
+| Bridgeport station, 1948–2024 | **1 of 77** (0.84″) |
+| New Haven station | 1 of 51 |
+| Danbury station | 1 of 27 |
+| Open-Meteo ERA5, Hamden, 1991–2024 | **1 of 34** (Aug–Oct and Sep–Nov also #1) |
+
+Measured over Aug–Oct, the stations rank it only 7th–29th percentile. **Window length and timing decide whether this event is seen at all:**
+it was a short, late, extreme drought.
+
+### 8.3 Prototype: can a plant-specific legacy flag meet the targets?
+Script: `tools/prototype_plant_legacy.py`, run on the saved ERA5 file in `tools/fixtures/` so it costs no quota.
+Each plant gets a rooting depth (rhododendron about 30 cm, arborvitae about 45 cm; both shallow and fibrous per the American Rhododendron Society and the NDSU Tree Handbook),
+a vulnerable season, and a rarity tier: 1-in-5-year for sensitive shallow evergreens, 1-in-10 for sugar maple, 1-in-20 for white oak.
+
+| Version | What a "drought season" is | Fall 2024 → arborvitae / rhodo | Fall 2024 → maple / oak | Base rate |
+|---|---|---|---|---|
+| v1 | ≥ 14 days of (≤10th-pct dryness AND root zone < 30% full) | flagged | flagged | **33–38%, too high**; species barely differ |
+| v2/v3 | dryness-weighted depleted days inside the plant's vulnerable window, scored against its rarity tier | **flagged: ranked #1 of 34** | **not flagged** | **13–15%, on target** |
+| v4 | inches of unmet transpiration (physically "how thirsty") | **missed** | not flagged | 14–15% |
+
+**What this shows:**
+- **Fall dryness needs its own pathway for evergreens.** v4 misses fall 2024 because short, cool Sep–Oct days use little water, so the shortfall in inches stays small.
+  The damage mechanism is different: evergreens lose water through their foliage all winter, and soil that was dry going into freeze-up can't
+  replace it, so browning appears the next spring. UConn, CAES, Penn State and UNH all reported 2025 winter
+  injury and dieback on arborvitae, rhododendron, holly and boxwood, and drought-stressed plants are more susceptible.
+  **Build two pathways:** (a) summer water shortfall, Jun–Sep, for all species; (b) dry soil going into winter, Oct–Nov, for evergreens, scored against climatology.
+  Pathway (b) also produces a direct instruction: *deep-water evergreens before the ground freezes.*
+- **The 10–20% target is reachable, and the fall-2024 case passes**, through the rarity tier. Note what is a design choice and what the data decides:
+  the tiers set *how often* a plant is flagged; the weather data decides *which years* it is flagged.
+  The tiers must be justified per species from tolerance data and owner field records.
+- **Unresolved: soil type barely changes the flags** in any version (sandy 14% vs loam 14%). Soil mainly changes *how fast*
+  a plant dries out, which matters most for the watering output. Phase 1 needs a severity measure where
+  droughty soils come out worse. Absolute depletion in inches combined with the fall pathway is the first candidate.
+- **Overfitting risk:** this is one location and one field observation. More owner observations are the best calibration data available (see 8.6).
+- `tree_traits.json` lists arborvitae with drought tolerance **2.7/5**, the same as boxwood and holly. NDSU says it "may not withstand
+  extended drought", Morton Arboretum lists *Thuja* as drought-sensitive, and UF rates it moderate. Its shallow roots plus landscape context
+  (foundation beds, hedges, small root balls) justify treating it as sensitive in the legacy tiers, whatever its general tolerance score.
+
+### 8.4 Open-Meteo quota and licence
+From the official pricing page (open-meteo.com/en/pricing):
+- **Free tier: non-commercial use only**, 10,000 calls/day, 5,000/hour, 300,000/month. Weather data is CC BY 4.0, so **attribution is required.**
+- **Long requests count as many calls:** each additional 2 weeks of data per location adds a call. The app's 5-year multi-year fetch is
+  **about 130 calls** per new location. A 30-year climatology is about **800–900 calls per grid cell.**
+- **Commercial use of historical data needs API Professional ($99/month).** API Standard ($29/month) excludes the Historical API.
+- While testing here, the second 35-year request returned *"Daily API request limit exceeded"*. This cloud environment probably shares
+  its outbound connection with other users, but I can't verify that. The live app on Render may share an outbound address too.
+- **Design consequences for Piece 2:** cache the climatology per grid cell, never per request. A one-time fill for CT needs roughly
+  150–200 cells × about 850 calls. Alternatively, take climatology from **NOAA nClimGrid** (public domain, monthly ~5 km grid back to 1895,
+  mirrored on AWS), keep Open-Meteo for recent daily data only, and stay within free limits.
+  **Owner question: is the app used commercially (for paying clients)?** If yes, the free tier's terms don't cover it.
+
+### 8.5 Watering output: gallons per plant
+- Conversion: **1 inch of water over 1 ft² = 0.623 gallons** (UC ANR).
+- Gallons = (inches needed to refill the plant's root zone, from the soil-water budget) × 0.623 × watering area in ft².
+- Watering area: **dripline area** = π × (canopy spread ÷ 2)². `canopy_spread_feet` is already an input. This fits shrubs and
+  small trees, whose roots extend to and past the dripline (NDSU for arborvitae; ARS and extension for rhododendron).
+- Large trees: cross-check against extension rules of 5–15 gallons per inch of trunk diameter per watering (MSU ~10, USU 10–12,
+  UC 10–15, UF ~5, USFS 3–5 on sand). Report the smaller of the two, flagged as "per watering", with how often to repeat.
+- Apply just outside the trunk across the dripline, slowly (Colorado State, UF).
+- Fall pathway output: "Before ground freeze (typically late Nov in CT), apply X gallons over Y ft²."
+
+### 8.6 What would improve calibration most
+Owner field records, even rough ones: **species × year × what was seen** (e.g. "2025: arborvitae dieback, most sites; red oak, none;
+sugar maple, scorch on street trees"). Ten to twenty such rows become the pass/fail cases for Piece 1. They are worth more than further tuning on weather data.
+
+## 9. Caveats on this review
+
+- ET₀ in the §3 station test is Hargreaves. Re-run on Open-Meteo ERA5 with FAO-56 ET₀ and soil moisture (§8.1) gave the same result (99%), but for one location only.
 - Station precipitation is a single point; the app uses ERA5 grid cells, which are smoother and may produce slightly fewer extremes.
 - The research findings come mostly from forest tree-ring studies. Urban and landscape trees face extra stresses (compaction, heat, restricted rooting volume), and I found no urban-specific legacy durations.
 - The Anderegg 2020 effect sizes come from secondary summaries; I did not read the full paper.
@@ -186,3 +262,10 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 - Oak decline, two-lined chestnut borer, Armillaria — [Minnesota DNR](https://www.dnr.state.mn.us/treecare/forest_health/oak_decline/index.html), [Missouri Extension](https://extension.missouri.edu/publications/v6/4)
 - CT oak mortality 2016–18 — [UConn CLEAR](https://clear.uconn.edu/2019/05/29/oak-mortality-in-eastern-connecticut), [UConn Forestry "The Slow Storm"](https://ctforestry.cahnr.uconn.edu/?p=1836), [Ward et al. 2022](https://www.uvm.edu/femc/CI4/attachments/project/1875/Ward%20et%20al%20%282022%29%20gypsy%20moth.pdf)
 - Weather data: [NOAA GHCN-Daily on AWS Open Data](https://noaa-ghcn-pds.s3.amazonaws.com/index.html)
+- Open-Meteo pricing, quotas, call weighting, commercial licence — [open-meteo.com/en/pricing](https://open-meteo.com/en/pricing), [terms](https://open-meteo.com/en/terms)
+- 2025 winter injury on ornamentals (arborvitae, rhododendron, holly, boxwood) — [Penn State Extension](https://extension.psu.edu/winter-injury-observed-in-ornamental-plantings), [UConn Home & Garden 2025](https://homegarden.cahnr.uconn.edu/2025/05/10/spring_issues/), [CAES: Winter injury and drying of rhododendron](https://portal.ct.gov/CAES/Fact-Sheets/Plant-Pathology/Winter-Injury-and-Drying-of-Rhododendron), [UNH Extension](https://extension.unh.edu/node/6120)
+- Drought damage showing up a year later, shallow-rooted broadleaf evergreens — [Missouri IPM](https://ipm.missouri.edu/meg/2022/8/droughtInjury-DT), [Univ. of Delaware 2025](https://www.udel.edu/academics/colleges/canr/news/2025/june/drought-damage-disease-or-both.html), [UMass arborvitae](https://www.umass.edu/agriculture-food-environment/landscape/fact-sheets/arborvitae-needle-blight)
+- Fall watering against winter desiccation — [Wisconsin Extension](https://hort.extension.wisc.edu/articles/keep-watering-in-fall-to-protect-evergreens-from-winter-burn), [Purdue](https://www.purdue.edu/hla/sites/yardandgarden/water-now-to-minimize-winter-injury/)
+- Rooting depth — [American Rhododendron Society](https://rhododendron.org/irrigation.htm), [NDSU arborvitae](https://www.ag.ndsu.edu/trees/handbook/th-3-149.pdf), [Morton Arboretum](https://mortonarb.org/?p=4240), [UF Thuja occidentalis](https://hort.ifas.ufl.edu/database/trees/THUOCCA.pdf)
+- Watering volumes — [UC ANR dripline method](https://ucanr.edu/sites/UrbanHort/Water_Use_of_Turfgrass_and_Landscape_Plant_Materials/Estimating_Water_Requirements_of_Landscape_Trees), [MSU](https://www.canr.msu.edu/hrt/uploads/535/78626/FAQs-for-Helping-Your-Trees.pdf), [USU](https://extension.usu.edu/yardandgarden/research/how-much-water-do-landscape-trees-require), [UF IFAS](https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/tree-care-during-drought), [USFS](https://research.fs.usda.gov/sites/default/files/2024-05/iitf-irrigation-fs.pdf), [Colorado State](https://extension.colostate.edu/?p=17057)
+- Weather data: [Open-Meteo ERA5](https://open-meteo.com/) (CC BY 4.0)
