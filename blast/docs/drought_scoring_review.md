@@ -121,7 +121,7 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 **New concepts:** base rate (how often something is flagged when nothing special is happening); backtest.
 **Done looks like:** The script prints a pass/fail table. Pass criteria: overall legacy-flag rate 10–20% of plant-seasons (owner-approved); **arborvitae and rhododendron flagged for fall 2024** (owner field case); maple and oak *not* flagged for fall 2024; sandy soils flagged more often than loams; plus any further owner field records (§8.6).
 **Desktop required:** No.
-**Could go wrong:** NOAA S3 is unavailable (Phase 1: fall back to a cached CSV). Hargreaves differs from Open-Meteo ET₀ (Phase 2: once the host is allowed, run the same test on Open-Meteo data).
+**Could go wrong:** Open-Meteo quota runs out mid-test (Phase 1: run from cached fixtures such as `tools/fixtures/`, and fetch new locations sparingly). One location isn't representative (Phase 2: add 3–4 more cached CT grid cells, coastal and northwest hills).
 **Shape:** Phase 1: under 1 session. Phase 2: short.
 
 ### Piece 2 — Anomaly-based event detection (the core fix)
