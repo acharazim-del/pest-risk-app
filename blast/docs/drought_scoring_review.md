@@ -1,6 +1,6 @@
 # Drought / Root-Stress Scoring Review — Findings & Redesign Plan
 
-*Status: research and planning only. No production code changed. Date: 2026-12-13 (round 2 added the same day: §7 decisions, §8 findings). **Project on standby; Phase 1 not started.***
+*Status: no production code changed. Date: 2026-12-13 (round 2 added the same day: §7 decisions, §8 findings). **Piece 1 Phase 1 built (§6, Piece 1 status); Pieces 2–6 not started.***
 
 ## 1. The question
 
@@ -123,6 +123,37 @@ Each piece stands on its own and can ship by itself. Piece 1 comes first because
 **Desktop required:** No.
 **Could go wrong:** Open-Meteo quota runs out mid-test (Phase 1: run from cached fixtures such as `tools/fixtures/`, and fetch new locations sparingly). One location isn't representative (Phase 2: add 3–4 more cached CT grid cells, coastal and northwest hills).
 **Shape:** Phase 1: under 1 session. Phase 2: short.
+
+**Status (2026-12-13): Phase 1 built.**
+- Run from `blast/`: `python3 tools/drought_acceptance.py`. It takes about 30 s, uses the saved Hamden ERA5 file and costs no quota. Exit code 0 means every gating check passes.
+- Targets, known drought years (with sources) and owner field cases live in `data/drought_field_cases.json`. Add a row per new field observation.
+- Tests for the test itself: `python3 -m pytest tests -q`. They show that a model that flags everything fails, a model that flags nothing fails, and a model with the right behaviour passes. Three deliberate breaks of the script were each caught.
+- A new model plugs in as an adapter (`ADAPTERS` in the script). Pieces 2–3 must make it pass.
+
+**Baseline, current production model** (flagged = chronic debt ≥ 4, the pest-multiplier level; assessed Nov 30 each year, 2006–2025):
+
+| Check | Result |
+|---|---|
+| Base rate 10–20% | **FAIL**: 3,827 of 3,840 plant-seasons flagged (99.7%) |
+| Drought/post-drought years flagged ≥ 2× quiet years | **FAIL**: 100% vs 100% |
+| Sand flagged more often than loam | passes, but only because nearly everything is flagged (100% vs 99%) |
+| Arborvitae and rhododendron flagged for fall 2024 | pass, but only because nearly everything is flagged |
+| Sugar maple and white oak *not* flagged for fall 2024 | **FAIL** (both flagged) |
+| Woods-edge arborvitae worse than open-sun arborvitae, 2024 | part shade: passes (9.6 vs 9.3), but only because nearly everything is flagged. Deep shade: **FAIL** (9.0 vs 9.3) |
+| Overall | **FAIL**, 4 of 9 gating checks, all 4 passes being of that kind |
+
+The test marks a pass that a model can earn just by flagging more (soil order, "should be flagged", "should score worse") with `*` while the base rate is above target, so it can't be read as evidence.
+
+**What the build found:**
+- **Fall 2025 was also a drought year here.** The Governor declared a Stage 2 drought advisory for Fairfield, Middlesex and New Haven counties in October 2025. The known drought years for Hamden are now 2016, 2020, 2022, 2024 and 2025.
+- **The woods-edge result depends on how the site is described.** Described as part shade under taller trees, the current model scores the woods-edge hedge worse, because being overtopped slows its recovery rate. That penalty applies every year, droughts or not, so it is not modelling water competition. Described as deep shade, the model's evapotranspiration reduction wins and the woods-edge hedge scores *better*. The test now requires "worse" under both descriptions.
+- **The US Drought Monitor county-history lookup** (via Firecrawl's data library) returned no rows for New Haven County for any year from 2006 to 2025. The known drought years therefore come from Connecticut state documents (sources in the JSON), not from weekly USDM data.
+
+**Open questions for the owner:**
+1. *What exactly must be 10–20%?* The test measures plant-seasons with a legacy **active** at the end of the season. The §8.3 prototype measured seasons with a **new qualifying event** (13–15%). With legacies lasting 2–4 seasons, an event rate of 13–15% would give an active-legacy rate of roughly 25–45%, which would fail this test. One of the two definitions has to be chosen before Piece 3 is tuned.
+2. *The 2× drought-year ratio* is a threshold I proposed so a model can't hit 10–20% by flagging random years. It needs owner approval or a different number.
+
+**Phase 2 (not done):** add 3–4 more saved CT grid cells (coastal and northwest hills) with their own known drought years, and more owner field records (§8.6).
 
 ### Piece 2 — Anomaly-based event detection (the core fix)
 **Stakes:** High for credibility. This is the change that stops every tree from being flagged.

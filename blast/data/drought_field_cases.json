@@ -1,0 +1,142 @@
+{
+  "_about": "Calibration record for the drought-legacy acceptance test (tools/drought_acceptance.py). Owner field observations become pass/fail cases here. Add a row whenever you have one: species x year x what was seen. See docs/drought_scoring_review.md sections 6 (Piece 1), 7 and 8.",
+
+  "targets": {
+    "base_rate_min": 0.10,
+    "base_rate_max": 0.20,
+    "base_rate_note": "Owner decision 2026-12-13: 10-20% of plant-seasons carry a legacy flag in an average year. Measured as share of (species x soil x year) assessments, open site, with the legacy flag active at the end-of-season assessment date.",
+    "drought_year_ratio_min": 2.0,
+    "drought_year_ratio_note": "Proposed by Claude, not yet owner-approved: plant-seasons in drought or post-drought years must be flagged at least twice as often as plant-seasons in quiet years. Without this, a model could hit 10-20% by flagging random years."
+  },
+
+  "locations": {
+    "hamden": {
+      "fixture": "tools/fixtures/openmeteo_era5_hamden_1991_2025.json",
+      "county": "New Haven County, CT",
+      "known_drought_years": [2016, 2020, 2022, 2024, 2025],
+      "ambiguous_years": [2015],
+      "notes": "Years with state-declared or widely reported drought affecting this county. 2015 is the onset of the 2015-16 drought and is excluded from both the drought and quiet groups. 2020 was worst in eastern CT; New Haven County inclusion is from regional reporting, not a county-level declaration.",
+      "sources": [
+        "CT DEEP/CISA 2023 'Extreme Weather Trends' deck: 2000, 2016 and 2020 historic drought; 2022 drought (portal.ct.gov/-/media/Water/Drought/2023/CISA-Extreme-Weather-Trends--Impacts--CT-Climate-Focus--07202023.pdf)",
+        "PURA 2022 Annual Report, Water Sector: Governor declared Stage 2 drought in 2022",
+        "CT Governor press release Oct 2025: Stage 2 drought advisory for Fairfield, Middlesex and New Haven counties; previous advisories Nov 9, 2024, all eight counties",
+        "SECOG Hazard Mitigation Plan 2023: 2016, 2020 and 2022 extended droughts"
+      ]
+    }
+  },
+
+  "field_cases": [
+    {
+      "id": "fall2024_arborvitae",
+      "species": "Arborvitae",
+      "season_year": 2024,
+      "expect": "flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": true,
+      "evidence": "Owner field observation: after the fall-2024 drought nearly every arborvitae showed significant dieback.",
+      "confidence": "firm"
+    },
+    {
+      "id": "fall2024_rhododendron",
+      "species": "Rhododendron",
+      "season_year": 2024,
+      "expect": "flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": true,
+      "evidence": "Owner field observation: after the fall-2024 drought nearly every rhododendron showed significant dieback.",
+      "confidence": "firm"
+    },
+    {
+      "id": "fall2024_sugar_maple",
+      "species": "Sugar Maple",
+      "season_year": 2024,
+      "expect": "not_flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": true,
+      "evidence": "Owner: little other species-specific dieback in 2024; maples not clearly hit. Review Piece 1 pass criterion.",
+      "confidence": "soft (from memory)"
+    },
+    {
+      "id": "fall2024_white_oak",
+      "species": "White Oak",
+      "season_year": 2024,
+      "expect": "not_flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": true,
+      "evidence": "Owner: little other species-specific dieback in 2024; oaks not clearly hit. Review Piece 1 pass criterion.",
+      "confidence": "soft (from memory)"
+    },
+    {
+      "id": "fall2024_red_maple",
+      "species": "Red Maple",
+      "season_year": 2024,
+      "expect": "not_flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": false,
+      "evidence": "Owner: maples not clearly hit in 2024. Reported only, not pass/fail, until confirmed for this species.",
+      "confidence": "soft (from memory)"
+    },
+    {
+      "id": "fall2024_red_oak",
+      "species": "Northern Red Oak",
+      "season_year": 2024,
+      "expect": "not_flagged",
+      "soil": "wd_loam",
+      "site": "open",
+      "gating": false,
+      "evidence": "Owner: oaks not clearly hit in 2024. Reported only, not pass/fail, until confirmed for this species.",
+      "confidence": "soft (from memory)"
+    }
+  ],
+
+  "comparison_cases": [
+    {
+      "id": "fall2024_arborvitae_woods_edge",
+      "species": "Arborvitae",
+      "season_year": 2024,
+      "soil": "wd_loam",
+      "worse_site": "woods_edge",
+      "better_site": "open_sun",
+      "gating": true,
+      "evidence": "Owner, reliable and repeated: arborvitae hedgerows along a woods edge, competing with larger shade trees, showed significantly more dieback than the same hedges away from the edge (review section 8.7)."
+    },
+    {
+      "id": "fall2024_arborvitae_woods_edge_deep_shade",
+      "species": "Arborvitae",
+      "season_year": 2024,
+      "soil": "wd_loam",
+      "worse_site": "woods_edge_deep_shade",
+      "better_site": "open_sun",
+      "gating": true,
+      "evidence": "Same observation as above, for a hedge the overtopping trees shade heavily. Shade from overtopping trees must not count as protective for water balance (review section 8.7)."
+    }
+  ],
+
+  "site_contexts": {
+    "open": {
+      "_note": "Production defaults: no LiDAR or manual site inputs.",
+      "sun_exposure": "unknown",
+      "canopy_position": "unknown"
+    },
+    "open_sun": {
+      "_note": "Hedge in the open, full sun, nothing taller nearby.",
+      "sun_exposure": "full_sun",
+      "canopy_position": "open_grown"
+    },
+    "woods_edge": {
+      "_note": "Hedge along a woods edge: part shade, overtopped by larger trees whose roots share its soil.",
+      "sun_exposure": "part_shade",
+      "canopy_position": "suppressed"
+    },
+    "woods_edge_deep_shade": {
+      "_note": "Hedge along a woods edge, heavily shaded and overtopped by larger trees whose roots share its soil.",
+      "sun_exposure": "deep_shade",
+      "canopy_position": "suppressed"
+    }
+  }
+}
